@@ -132,9 +132,9 @@ body{font-family:'Public Sans',sans-serif;background:var(--cream);color:var(--in
 </head>
 <body>
 <div class="loading-overlay" id="loading-overlay"><div class="loading-spinner"></div><div class="loading-text" id="loading-text">Cargando...</div></div>
-<div class="screen active" id="screen-splash"><div class="splash-icon">&#x1F3E1;</div><div class="splash-text"><h1>Salud en Casa</h1><p>Clínica Reina Elizabeth IPS</p></div></div>
+<div class="screen active" id="screen-splash"><div class="splash-icon">&#x1F3E1;</div><div class="splash-text"><h1>Salud en Casa</h1><p>Con el respaldo de la Clínica Reina Elizabeth IPS</p></div></div>
 <div class="screen" id="screen-auth">
-  <div class="auth-header" style="padding-top:22px"><img src="https://images.unsplash.com/photo-1758273706077-cd89007983e8?w=800&q=70&auto=format&fit=crop" alt="Mujer joven en su casa usando el celular" onerror="this.remove()" style="width:100%;height:170px;object-fit:cover;border-radius:16px;margin-bottom:16px;box-shadow:0 8px 20px rgba(0,0,0,.2)"><h1>Salud en Casa</h1><p>Atención de salud en la comodidad de su hogar, con profesionales de la Clínica Reina Elizabeth IPS</p>
+  <div class="auth-header" style="padding-top:22px"><img src="https://images.unsplash.com/photo-1758273706077-cd89007983e8?w=800&q=70&auto=format&fit=crop" alt="Mujer joven en su casa usando el celular" onerror="this.remove()" style="width:100%;height:170px;object-fit:cover;border-radius:16px;margin-bottom:16px;box-shadow:0 8px 20px rgba(0,0,0,.2)"><h1>Salud en Casa</h1><p>Atención de salud en la comodidad de su hogar, con profesionales verificados y el respaldo de la Clínica Reina Elizabeth IPS</p>
     <div class="auth-tabs"><button class="auth-tab active" onclick="switchTab('login')">Ingresar</button><button class="auth-tab" onclick="switchTab('registro')">Registrarse</button></div>
   </div>
   <div class="auth-body">
@@ -429,7 +429,7 @@ function mostrarGuia() {
     ['\u{1F4B3}', 'Pague por la app', 'Pague con tarjeta, PSE o Nequi. El servicio solo sale cuando el pago queda confirmado.'],
     ['\u{1F3E0}', 'Reciba la atención', 'Siga el avance: Confirmado, En camino, Atendiendo y Terminado. Cuando llegue, dele su código de 4 números. Al final firme el recibido y califique.'],
   ];
-  f.innerHTML = '<div class="guia" role="dialog" aria-modal="true" aria-label="Cómo funciona Salud en Casa"><h2>¿Cómo funciona Salud en Casa?</h2><p class="sub">Atención de salud en su casa, con profesionales de la Clínica Reina Elizabeth IPS.</p>' +
+  f.innerHTML = '<div class="guia" role="dialog" aria-modal="true" aria-label="Cómo funciona Salud en Casa"><h2>¿Cómo funciona Salud en Casa?</h2><p class="sub">Atención de salud en su casa, con profesionales independientes verificados y el respaldo de la Clínica Reina Elizabeth IPS.</p>' +
     pasos.map(function(p, i){ return '<div class="guia-paso"><div class="n">' + p[0] + '</div><div><b>' + (i + 1) + '. ' + p[1] + '</b><span>' + p[2] + '</span></div></div>'; }).join('') +
     '<p class="sub" style="margin-top:10px">\u{1F4AC} Puede escribirle al profesional con el botón "Mensajes" y, si algo pasa, usar el botón de emergencia o el WhatsApp de la IPS. Para inyecciones o medicamentos debe subir la orden médica.</p>' +
     '<button class="btn-main" onclick="document.getElementById(\'guia-fondo\').remove()">Entendido</button></div>';

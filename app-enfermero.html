@@ -229,7 +229,7 @@
 
 <div class="screen active" id="screen-splash">
   <div class="splash-badge">🩺</div>
-  <div class="splash-text"><h1>Salud en Casa</h1><p>Profesionales · Clínica Reina Elizabeth IPS</p></div>
+  <div class="splash-text"><h1>Salud en Casa</h1><p>App para profesionales de la salud · Respaldo: Clínica Reina Elizabeth IPS</p></div>
   <div class="splash-role">MODO PROFESIONAL</div>
 </div>
 
@@ -238,7 +238,7 @@
     <img src="https://images.unsplash.com/photo-1691177418473-8df169e0cbc6?w=800&q=70&auto=format&fit=crop" alt="Enfermera sonriente con uniforme y estetoscopio" onerror="this.remove()" style="width:100%;height:180px;object-fit:cover;object-position:center 25%;border-radius:16px;margin-bottom:16px;box-shadow:0 8px 20px rgba(0,0,0,.25)">
     <div class="marca-app"><div class="ico">🩺</div><div><b>Salud en Casa</b><span>App para enfermeras y profesionales de la salud a domicilio</span></div></div>
     <h1>Acceso profesional</h1>
-    <p>Reciba solicitudes de pacientes cerca de usted, ofrézcase y atienda a domicilio con la Clínica Reina Elizabeth IPS. <a href="#" onclick="mostrarGuia();return false" style="color:var(--teal);font-weight:700">¿Cómo funciona?</a></p>
+    <p>Reciba solicitudes de pacientes cerca de usted, ofrézcase y atienda a domicilio como profesional independiente, con el respaldo de la Clínica Reina Elizabeth IPS. <a href="#" onclick="mostrarGuia();return false" style="color:var(--teal);font-weight:700">¿Cómo funciona?</a></p>
     <div class="auth-tabs">
       <button class="auth-tab active" onclick="switchTab('login')">Ingresar</button>
       <button class="auth-tab" onclick="switchTab('registro')">Registrarse</button>
@@ -704,7 +704,7 @@ function mostrarGuia() {
     ['✅', 'El paciente la elige y paga', 'El paciente ve su foto y su perfil, la elige y paga por la app. Ahí usted ve la dirección. Nadie más tiene que autorizar.'],
     ['🏠', 'Atienda y registre', 'Vaya a la casa, pida el código de 4 números al llegar, atienda y registre la atención. La IPS le paga su parte.'],
   ];
-  f.innerHTML = '<div class="guia" role="dialog" aria-modal="true" aria-label="Cómo funciona Salud en Casa"><h2>¿Cómo funciona Salud en Casa?</h2><p class="sub">Es como inDrive, pero para atención de salud a domicilio, con la Clínica Reina Elizabeth IPS.</p>' +
+  f.innerHTML = '<div class="guia" role="dialog" aria-modal="true" aria-label="Cómo funciona Salud en Casa"><h2>¿Cómo funciona Salud en Casa?</h2><p class="sub">Es como inDrive, pero para atención de salud a domicilio: usted trabaja como profesional independiente, con el respaldo de la Clínica Reina Elizabeth IPS.</p>' +
     pasos.map(function(p, i){ return '<div class="guia-paso"><div class="n">' + p[0] + '</div><div><b>' + (i + 1) + '. ' + p[1] + '</b><span>' + p[2] + '</span></div></div>'; }).join('') +
     '<p class="sub" style="margin-top:10px">Para aplicar medicamentos o inyecciones el paciente sube la orden médica y usted la ve antes de ir. La IPS solo aprueba su cuenta y sus documentos.</p>' +
     '<button class="btn-main" onclick="document.getElementById(\'guia-fondo\').remove()">Entendido</button></div>';
