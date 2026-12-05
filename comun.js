@@ -14,27 +14,27 @@
     /* Avisos grandes, azules, legibles y que duran (directiva de todas las apps); se cierran tocándolos */
     '.sec-toast-zona{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:10001;display:flex;flex-direction:column;gap:10px;width:calc(100% - 28px);max-width:480px;pointer-events:none}' +
     'body:has(.sec-modal-fondo) .sec-toast-zona,body:has(#cal-overlay) .sec-toast-zona{top:auto;bottom:18px}' +
-    '.sec-toast{pointer-events:auto;cursor:pointer;display:flex;gap:12px;align-items:flex-start;background:#0B4F8A;color:#FFFFFF;border-radius:14px;padding:16px 18px;font:600 17px/1.45 "Public Sans",system-ui,sans-serif;box-shadow:0 10px 30px rgba(11,79,138,.35);opacity:0;transform:translateY(-10px);transition:all .25s}' +
+    '.sec-toast{pointer-events:auto;cursor:pointer;display:flex;gap:12px;align-items:flex-start;background:#0B508B;color:#FFFFFF;border-radius:14px;padding:16px 18px;font:600 17px/1.45 "Public Sans",system-ui,sans-serif;box-shadow:0 10px 30px rgba(11,79,138,.35);opacity:0;transform:translateY(-10px);transition:all .25s}' +
     '.sec-toast .ic{font-size:20px;line-height:1.2;flex:none}' +
     '.sec-toast .x{margin-left:auto;font-size:22px;line-height:1;opacity:.85;flex:none}' +
-    '.sec-toast.ver{opacity:1;transform:none}.sec-toast.error{background:#B4412F;box-shadow:0 10px 30px rgba(180,65,47,.35)}.sec-toast.aviso{background:#0E8571;box-shadow:0 10px 30px rgba(14,133,113,.35)}' +
+    '.sec-toast.ver{opacity:1;transform:none}.sec-toast.error{background:#B4412F;box-shadow:0 10px 30px rgba(180,65,47,.35)}.sec-toast.aviso{background:#13599C;box-shadow:0 10px 30px rgba(19,89,156,.35)}' +
     /* Casillas, selectores y fechas siempre claros (nunca fondo negro) */
     '[hidden]{display:none!important}' +
-    'input[type=checkbox],input[type=radio]{accent-color:#14A38B;color-scheme:light;background:#FFFFFF;width:20px;height:20px;flex:none}' +
+    'input[type=checkbox],input[type=radio]{accent-color:#1866B0;color-scheme:light;background:#FFFFFF;width:20px;height:20px;flex:none}' +
     'input[type=date],input[type=time],input[type=datetime-local],select{color-scheme:light;background-color:#FFFFFF;color:#1C2B39}' +
     /* Ver u ocultar la contraseña */
     '.sec-clave{position:relative;display:block}.sec-clave input{padding-right:92px!important;width:100%;box-sizing:border-box}' +
-    '.sec-ojo{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:1px solid #DCE5EE;background:#FFFFFF;color:#0B4F8A;border-radius:8px;padding:6px 10px;font:700 13px "Public Sans",sans-serif;cursor:pointer}' +
+    '.sec-ojo{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:1px solid #DCE5EE;background:#FFFFFF;color:#0B508B;border-radius:8px;padding:6px 10px;font:700 13px "Public Sans",sans-serif;cursor:pointer}' +
     /* Botón volver con texto, bien visible; y nota que explica de dónde salen los datos */
-    '.sec-volver{display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;color:#0B4F8A;border:1.5px solid #DCE5EE;border-radius:10px;padding:10px 14px;font:700 15px "Public Sans",sans-serif;cursor:pointer;text-decoration:none}' +
+    '.sec-volver{display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;color:#0B508B;border:1.5px solid #DCE5EE;border-radius:10px;padding:10px 14px;font:700 15px "Public Sans",sans-serif;cursor:pointer;text-decoration:none}' +
     '.sec-origen{font:500 13px/1.45 "Public Sans",sans-serif;color:#33475B;background:#E8F1FA;border-radius:10px;padding:10px 12px;margin:0 0 12px}' +
     '.sec-modal-fondo{position:fixed;inset:0;background:rgba(28,43,57,.55);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}' +
     '@media (max-height:640px){.sec-modal-fondo{align-items:flex-start}}' +
     '.sec-modal{background:#FFFFFF;color:#1C2B39;border-radius:14px;padding:22px 20px;width:100%;max-width:380px;font:400 15px/1.5 "Public Sans",system-ui,sans-serif;box-shadow:0 12px 40px rgba(28,43,57,.3)}' +
-    '.sec-modal h3{margin:0 0 8px;font:700 22px "Barlow Condensed",sans-serif;color:#0B4F8A}' +
+    '.sec-modal h3{margin:0 0 8px;font:700 22px "Barlow Condensed",sans-serif;color:#0B508B}' +
     '.sec-modal p{margin:0 0 18px;white-space:pre-line}' +
     '.sec-modal-botones{display:flex;gap:10px}.sec-modal-botones button{flex:1;padding:12px;border-radius:10px;border:0;font:700 15px "Public Sans",sans-serif;cursor:pointer}' +
-    '.sec-btn-no{background:#F4F8FB;color:#1C2B39}.sec-btn-si{background:#0B4F8A;color:#FFFFFF}.sec-btn-si.peligro{background:#B4412F}' +
+    '.sec-btn-no{background:#F4F8FB;color:#1C2B39}.sec-btn-si{background:#0B508B;color:#FFFFFF}.sec-btn-si.peligro{background:#B4412F}' +
     '.sec-wa{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:900;display:flex;align-items:center;gap:8px;background:#1F8A4C;color:#FFFFFF;text-decoration:none;border-radius:28px;padding:12px 16px 12px 13px;font:700 14px "Public Sans",sans-serif;box-shadow:0 6px 20px rgba(31,138,76,.4)}' +
     '.sec-wa svg{width:24px;height:24px;flex:none}.sec-wa.compacto span{display:none}.sec-wa.compacto{padding:13px}' +
     '@media (max-width:600px){.sec-wa span{display:none}.sec-wa{padding:14px;right:12px}}' +
@@ -404,7 +404,7 @@
     f.innerHTML = '<div class="sec-modal" role="dialog" aria-modal="true" style="max-width:480px;display:flex;flex-direction:column;max-height:88vh">' +
       '<h3></h3><div class="chat-aviso" style="font-size:12px;color:#5D6B78;margin-bottom:8px">Solo para coordinar la visita. No comparta datos de tarjetas ni claves. La IPS puede leer este chat.</div>' +
       '<div class="chat-lista" style="flex:1;overflow-y:auto;min-height:180px;max-height:50vh;background:#F4F8FB;border:1px solid #DCE5EE;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px"></div>' +
-      '<div class="chat-escribir" style="display:flex;gap:8px;margin-top:10px"><input maxlength="500" placeholder="Escriba un mensaje" style="flex:1;min-width:0;padding:11px;border:1px solid #DCE5EE;border-radius:10px;font:inherit"><button type="button" class="chat-enviar" style="padding:0 16px;border:0;border-radius:10px;background:#14A38B;color:#fff;font-weight:700;cursor:pointer">Enviar</button></div>' +
+      '<div class="chat-escribir" style="display:flex;gap:8px;margin-top:10px"><input maxlength="500" placeholder="Escriba un mensaje" style="flex:1;min-width:0;padding:11px;border:1px solid #DCE5EE;border-radius:10px;font:inherit"><button type="button" class="chat-enviar" style="padding:0 16px;border:0;border-radius:10px;background:#1866B0;color:#fff;font-weight:700;cursor:pointer">Enviar</button></div>' +
       '<div class="sec-modal-botones" style="margin-top:10px"><button class="sec-btn-no" type="button">Cerrar</button></div></div>';
     f.querySelector('h3').textContent = titulo || 'Mensajes';
     var lista = f.querySelector('.chat-lista'), inp = f.querySelector('input'), btn = f.querySelector('.chat-enviar');
@@ -429,7 +429,7 @@
         if (!(d.items || []).length) { var v = document.createElement('div'); v.style.cssText = 'color:#5D6B78;font-size:13px;text-align:center;margin:auto'; v.textContent = 'Aún no hay mensajes.'; lista.appendChild(v); }
         (d.items || []).forEach(function (m) {
           var mio = m.rol === d.yo, b = document.createElement('div');
-          b.style.cssText = 'max-width:80%;padding:8px 11px;border-radius:12px;font-size:14px;white-space:pre-wrap;word-break:break-word;' + (mio ? 'align-self:flex-end;background:#0B4F8A;color:#fff' : 'align-self:flex-start;background:#fff;border:1px solid #DCE5EE');
+          b.style.cssText = 'max-width:80%;padding:8px 11px;border-radius:12px;font-size:14px;white-space:pre-wrap;word-break:break-word;' + (mio ? 'align-self:flex-end;background:#0B508B;color:#fff' : 'align-self:flex-start;background:#fff;border:1px solid #DCE5EE');
           b.textContent = m.texto;
           var h = document.createElement('div');
           h.style.cssText = 'font-size:11px;opacity:.75;margin-top:2px';
@@ -469,7 +469,7 @@
     css.textContent = '.chat-nuevo{position:relative;animation:chatLatido 1.2s ease-in-out infinite;border-color:#B4412F!important}' +
       '.chat-nuevo::after{content:"Nuevo";position:absolute;top:-9px;right:-6px;background:#B4412F;color:#fff;font:700 11px/1 "Public Sans",sans-serif;padding:4px 7px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}' +
       '@keyframes chatLatido{0%,100%{box-shadow:0 0 0 0 rgba(180,65,47,.45)}50%{box-shadow:0 0 0 7px rgba(180,65,47,0)}}' +
-      '.sec-toast .abrir-chat{margin-left:8px;background:#fff;color:#0B4F8A;border:0;border-radius:8px;padding:6px 10px;font:700 14px "Public Sans",sans-serif;cursor:pointer;flex:none}';
+      '.sec-toast .abrir-chat{margin-left:8px;background:#fff;color:#0B508B;border:0;border-radius:8px;padding:6px 10px;font:700 14px "Public Sans",sans-serif;cursor:pointer;flex:none}';
     document.head.appendChild(css);
     function botones(id) {
       return Array.prototype.slice.call(document.querySelectorAll('[onclick*="abrirChat"]')).filter(function (b) { return (b.dataset.sid || b.dataset.id) === id; });
@@ -546,8 +546,8 @@
     f.innerHTML = '<div class="sec-modal" role="dialog" aria-modal="true"><h3 style="color:#B4412F">🆘 Emergencia</h3>' +
       '<p>Si hay riesgo para la vida (accidente, agresión, paciente grave), llame primero al 123. Luego avise a la IPS: le llamaremos de inmediato.</p>' +
       '<a href="tel:123" style="display:block;text-align:center;background:#B4412F;color:#fff;padding:13px;border-radius:10px;font-weight:800;text-decoration:none;margin-bottom:8px">📞 Llamar al 123 (emergencias)</a>' +
-      '<button type="button" class="em-ips" style="width:100%;padding:13px;border:0;border-radius:10px;background:#0B4F8A;color:#fff;font:800 15px \'Public Sans\',sans-serif;margin-bottom:8px;cursor:pointer">🚨 Avisar a la IPS ahora (con mi ubicación)</button>' +
-      '<a href="tel:3128886611" style="display:block;text-align:center;background:#E8F1FA;color:#0B4F8A;padding:12px;border-radius:10px;font-weight:700;text-decoration:none;margin-bottom:12px">Llamar a la IPS · 312 888 6611</a>' +
+      '<button type="button" class="em-ips" style="width:100%;padding:13px;border:0;border-radius:10px;background:#0B508B;color:#fff;font:800 15px \'Public Sans\',sans-serif;margin-bottom:8px;cursor:pointer">🚨 Avisar a la IPS ahora (con mi ubicación)</button>' +
+      '<a href="tel:3128886611" style="display:block;text-align:center;background:#E8F1FA;color:#0B508B;padding:12px;border-radius:10px;font-weight:700;text-decoration:none;margin-bottom:12px">Llamar a la IPS · 312 888 6611</a>' +
       '<div class="sec-modal-botones"><button class="sec-btn-no" type="button">Cerrar</button></div></div>';
     var cerrar = function () { f.remove(); };
     f.__cerrar = cerrar;
@@ -599,9 +599,9 @@
     };
     var esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
     var nombreApp = ROL === 'profesional' ? 'Salud en Casa Pro' : 'Salud en Casa';
-    var cssI = '.sec-instalar{position:fixed;left:12px;right:12px;bottom:84px;z-index:9000;max-width:480px;margin:0 auto;background:#FFFFFF;border:1.5px solid #14A38B;border-radius:16px;box-shadow:0 10px 30px rgba(11,79,138,.25);padding:12px 14px;display:flex;gap:12px;align-items:center;font:500 14px/1.35 "Public Sans",sans-serif;color:#1C2B39}' +
+    var cssI = '.sec-instalar{position:fixed;left:12px;right:12px;bottom:84px;z-index:9000;max-width:480px;margin:0 auto;background:#FFFFFF;border:1.5px solid #1866B0;border-radius:16px;box-shadow:0 10px 30px rgba(11,79,138,.25);padding:12px 14px;display:flex;gap:12px;align-items:center;font:500 14px/1.35 "Public Sans",sans-serif;color:#1C2B39}' +
       '.sec-instalar img{width:44px;height:44px;border-radius:10px;flex:none}.sec-instalar b{display:block;font-size:15px}' +
-      '.sec-instalar .si{background:#14A38B;color:#fff;border:0;border-radius:10px;padding:10px 14px;font:700 14px "Public Sans",sans-serif;cursor:pointer;flex:none}' +
+      '.sec-instalar .si{background:#1866B0;color:#fff;border:0;border-radius:10px;padding:10px 14px;font:700 14px "Public Sans",sans-serif;cursor:pointer;flex:none}' +
       '.sec-instalar .no{background:none;border:0;font-size:22px;color:#5D6B78;cursor:pointer;flex:none;padding:0 2px}' +
       // no tapa el botón Ingresar en la pantalla de entrada ni las ventanas abiertas (firma, calificación…)
       'body:has(#screen-auth.active):not(:has(#screen-app.active)) .sec-instalar,body:has(.sec-modal-fondo) .sec-instalar,body:has(.modal.open) .sec-instalar,body:has(#cal-overlay) .sec-instalar{display:none}' +

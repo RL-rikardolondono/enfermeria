@@ -10,15 +10,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Salud en Casa Pro">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#0B4F8A">
+<meta name="theme-color" content="#0B508B">
 <title>Salud en Casa · Profesionales</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg:#F4F8FB;--bg2:#FFFFFF;--bg3:#F4F8FB;--card:#FFFFFF;
-    --border:#DCE5EE;--teal:#0B4F8A;--teal-dim:rgba(11,79,138,0.08);
-    --teal-glow:rgba(11,79,138,0.18);--amber:#0E8571;--amber-dim:rgba(20,163,139,0.16);
-    --red:#B4412F;--red-dim:rgba(180,65,47,0.10);--blue:#1867B0;
+    --border:#DCE5EE;--teal:#0B508B;--teal-dim:rgba(11,79,138,0.08);
+    --teal-glow:rgba(11,79,138,0.18);--amber:#13599C;--amber-dim:rgba(24,102,176,0.16);
+    --red:#B4412F;--red-dim:rgba(180,65,47,0.10);--blue:#1866B0;
     --blue-dim:rgba(24,103,176,0.10);--white:#1C2B39;--text:#1C2B39;
     --muted:#5D6B78;--radius:18px;--radius-sm:12px;
     --safe-bottom:env(safe-area-inset-bottom,16px);
@@ -92,7 +92,7 @@
   .topbar-marca{font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.5px}
   .btn-ayuda{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:#fff;color:var(--teal);font-weight:800;font-size:16px;cursor:pointer;flex:none}
   .pasos{list-style:none;margin:8px 0 0;padding:0}
-  .pasos li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid rgba(14,133,113,.2);font-size:13px;color:var(--text)}
+  .pasos li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid rgba(19,89,156,.2);font-size:13px;color:var(--text)}
   .pasos li:first-child{border-top:0}
   .pasos .chk{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border:2px solid var(--amber);color:var(--amber);background:#fff}
   .pasos li.ok .chk{background:var(--amber);color:#fff}
@@ -175,47 +175,47 @@
   /* Ajustes de la paleta institucional */
   .splash-text h1,.auth-top h1,.section-title,.topbar-name,.activo-tipo,.perfil-name,.stat-value{font-weight:700;letter-spacing:.01em}
   .splash-text h1{font-size:34px}.auth-top h1{font-size:32px}.section-title{font-size:20px}.topbar-name{font-size:21px}
-  #screen-splash{background:linear-gradient(160deg,#0B4F8A,#0B4F8A 60%,#1867B0)}#screen-splash .splash-text h1{color:#fff}#screen-splash .splash-text p{color:rgba(255,255,255,.8)}
-  #screen-splash::before{background:radial-gradient(circle,rgba(20,163,139,.18) 0%,transparent 70%)}
-  .splash-badge{border-color:#14A38B;box-shadow:none;background:rgba(255,255,255,.1)}.splash-role{background:rgba(20,163,139,.18);border-color:#14A38B;color:#fff}
-  .auth-top{background:linear-gradient(160deg,#0B4F8A,#1867B0);border-bottom:0}.auth-top h1{color:#fff}.auth-top p{color:rgba(255,255,255,.82)}.auth-top::after{display:none}
-  .auth-tabs{background:rgba(255,255,255,.14)}.auth-tab{color:rgba(255,255,255,.8)}.auth-tab.active{background:#fff;color:#0B4F8A}
+  #screen-splash{background:linear-gradient(160deg,#0B508B,#0B508B 60%,#1866B0)}#screen-splash .splash-text h1{color:#fff}#screen-splash .splash-text p{color:rgba(255,255,255,.8)}
+  #screen-splash::before{background:radial-gradient(circle,rgba(24,102,176,.18) 0%,transparent 70%)}
+  .splash-badge{border-color:#1866B0;box-shadow:none;background:rgba(255,255,255,.1)}.splash-role{background:rgba(24,102,176,.18);border-color:#1866B0;color:#fff}
+  .auth-top{background:linear-gradient(160deg,#0B508B,#1866B0);border-bottom:0}.auth-top h1{color:#fff}.auth-top p{color:rgba(255,255,255,.82)}.auth-top::after{display:none}
+  .auth-tabs{background:rgba(255,255,255,.14)}.auth-tab{color:rgba(255,255,255,.8)}.auth-tab.active{background:#fff;color:#0B508B}
   .auth-tab.active{box-shadow:0 2px 8px rgba(28,43,57,.15)}
   .btn-main,.btn-accept,.btn-completar{color:#fff!important}
-  .btn-accept,.btn-completar{background:#0E8571!important}
-  .topbar{background:#fff;border-bottom:0;box-shadow:0 2px 14px rgba(28,43,57,.08)}.topbar-greeting{color:var(--muted)}.topbar-name{color:#0B4F8A}
-  .status-pill.disponible{background:#E3F6F2;color:#0E8571;border-color:#14A38B}.status-pill.disponible .status-dot{background:#14A38B}
-  .nav-btn.active .nav-btn-label{color:#0B4F8A;font-weight:800}
-  .activo-card{background:linear-gradient(135deg,#0B4F8A,#1867B0);border:0;box-shadow:0 6px 20px rgba(28,43,57,.2)}
-  .activo-card .activo-tipo{color:#fff}.activo-card .activo-dir{color:rgba(255,255,255,.8)}.activo-card .activo-label{color:#E3F6F2}.activo-card .activo-label::before{background:#E3F6F2}
-  .activo-card .btn-en-camino,.activo-card .btn-en-curso{background:#fff;color:#0B4F8A;border:0}.activo-card .btn-completar{background:#1F8A4C}
-  .vital-field{color:#0B4F8A}.vital-input.fuera{border-color:#B4412F;background:rgba(180,65,47,.06)}.vital-input.fuera .vital-field{color:#B4412F}
+  .btn-accept,.btn-completar{background:#13599C!important}
+  .topbar{background:#fff;border-bottom:0;box-shadow:0 2px 14px rgba(28,43,57,.08)}.topbar-greeting{color:var(--muted)}.topbar-name{color:#0B508B}
+  .status-pill.disponible{background:#E8F1FA;color:#13599C;border-color:#1866B0}.status-pill.disponible .status-dot{background:#1866B0}
+  .nav-btn.active .nav-btn-label{color:#0B508B;font-weight:800}
+  .activo-card{background:linear-gradient(135deg,#0B508B,#1866B0);border:0;box-shadow:0 6px 20px rgba(28,43,57,.2)}
+  .activo-card .activo-tipo{color:#fff}.activo-card .activo-dir{color:rgba(255,255,255,.8)}.activo-card .activo-label{color:#E8F1FA}.activo-card .activo-label::before{background:#E8F1FA}
+  .activo-card .btn-en-camino,.activo-card .btn-en-curso{background:#fff;color:#0B508B;border:0}.activo-card .btn-completar{background:#1F8A4C}
+  .vital-field{color:#0B508B}.vital-input.fuera{border-color:#B4412F;background:rgba(180,65,47,.06)}.vital-input.fuera .vital-field{color:#B4412F}
   .vital-ayuda{font-size:11px;color:var(--muted);margin:-4px 0 12px}
   .vital-field::placeholder{color:#9AA7B3;font-weight:400}
   .status-pill.ocupado{background:#F4F8FB;color:#5D6B78;border:1px solid #DCE5EE}.status-pill.ocupado .status-dot{background:#5D6B78}
   .solicitud-card,.stat-card,.info-card,.historial-item,.evolucion-form,.perfil-hero{box-shadow:0 2px 10px rgba(28,43,57,.06)}
   .loading-overlay{background:rgba(244,248,251,.92)}
   .check-legal{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:6px 0 4px;line-height:1.45}
-  .check-legal input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#0B4F8A}.check-legal a{color:#0B4F8A;font-weight:700}
+  .check-legal input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#0B508B}.check-legal a{color:#0B508B;font-weight:700}
   .btn-wa-grande{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:#1F8A4C;color:#fff;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;margin-top:10px}
-  .gan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gan-grid div{background:#F4F8FB;border:1px solid #DCE5EE;border-radius:12px;padding:10px 6px;text-align:center}.gan-grid b{display:block;font:800 20px 'Barlow Condensed',sans-serif;color:#0B4F8A}.gan-grid span{font-size:11px;color:#5D6B78}
+  .gan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gan-grid div{background:#F4F8FB;border:1px solid #DCE5EE;border-radius:12px;padding:10px 6px;text-align:center}.gan-grid b{display:block;font:800 20px 'Barlow Condensed',sans-serif;color:#0B508B}.gan-grid span{font-size:11px;color:#5D6B78}
   .gan-item{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #DCE5EE}.gan-item small{display:block;color:#5D6B78}
-  .metodos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.metodos button{padding:12px 8px;border-radius:12px;border:1.5px solid #DCE5EE;background:#fff;font:700 14px 'Public Sans',sans-serif;color:#1C2B39;cursor:pointer}.metodos button.on{border-color:#14A38B;background:#E3F6F2;color:#0E8571}
+  .metodos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.metodos button{padding:12px 8px;border-radius:12px;border:1.5px solid #DCE5EE;background:#fff;font:700 14px 'Public Sans',sans-serif;color:#1C2B39;cursor:pointer}.metodos button.on{border-color:#1866B0;background:#E8F1FA;color:#13599C}
   .lbl-c{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}.inp-c{width:100%;padding:12px;border:1.5px solid #DCE5EE;border-radius:10px;font:15px 'Public Sans',sans-serif;background:#fff;box-sizing:border-box}
-  .aviso-cuenta{background:#FFF4D9;color:#5A3E00;border-radius:12px;padding:12px;font-size:13px;margin-bottom:12px}.aviso-cuenta button{margin-top:8px;padding:9px 14px;border:0;border-radius:10px;background:#0B4F8A;color:#fff;font-weight:700;cursor:pointer}
-  .nota-ok{display:none;background:#E3F6F2;color:#1F8A4C;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:10px}
+  .aviso-cuenta{background:#FFF4D9;color:#5A3E00;border-radius:12px;padding:12px;font-size:13px;margin-bottom:12px}.aviso-cuenta button{margin-top:8px;padding:9px 14px;border:0;border-radius:10px;background:#0B508B;color:#fff;font-weight:700;cursor:pointer}
+  .nota-ok{display:none;background:#E8F1FA;color:#1F8A4C;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:10px}
   #screen-app{padding-bottom:calc(140px + var(--safe-bottom))}
   .sol-info-row span,.activo-detalle{overflow-wrap:anywhere}
   .activo-detalle{font-size:13px;color:rgba(255,255,255,.9);margin:-6px 0 14px;display:grid;gap:4px;line-height:1.45}
   .activo-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
   .activo-link{background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 12px;border-radius:10px}
   .activo-card .btn-desistir{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
-  .oferta-hecha{flex:1;padding:11px;background:#E3F6F2;color:#0E8571;border-radius:var(--radius-sm);font-size:12px;font-weight:700;text-align:center}
+  .oferta-hecha{flex:1;padding:11px;background:#E8F1FA;color:#13599C;border-radius:var(--radius-sm);font-size:12px;font-weight:700;text-align:center}
   .sol-ofertas{font-size:12px;color:#5D6B78;margin:-4px 0 10px}
   .op-item{border-top:1px solid #DCE5EE;padding:8px 0;font-size:13px}.op-est{color:#E0A100;letter-spacing:1px}
-  .nota-titulo{font-size:12px;font-weight:800;color:#0B4F8A;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px;padding-top:10px;border-top:1px solid #DCE5EE}
+  .nota-titulo{font-size:12px;font-weight:800;color:#0B508B;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px;padding-top:10px;border-top:1px solid #DCE5EE}
   .nota-titulo:first-of-type{border-top:0;padding-top:0}
-  .firma-lienzo{width:100%;height:170px;background:#fff;border:2px dashed #14A38B;border-radius:10px;touch-action:none;display:block}
+  .firma-lienzo{width:100%;height:170px;background:#fff;border:2px dashed #1866B0;border-radius:10px;touch-action:none;display:block}
   .firma-campo{width:100%;padding:11px;border:1.5px solid #DCE5EE;border-radius:10px;font:500 15px 'Public Sans',sans-serif;margin-top:8px;box-sizing:border-box}
 </style>
 <script src="comun.js?v=20261113b" data-rol="profesional"></script>
@@ -298,7 +298,7 @@
     <div class="topbar-left">
       <div class="topbar-marca">🩺 SALUD EN CASA · PROFESIONALES</div>
       <div class="topbar-greeting" id="app-rol">Profesional</div>
-      <div class="topbar-greeting" id="turno-fin" style="color:#0E8571;font-weight:700" hidden></div>
+      <div class="topbar-greeting" id="turno-fin" style="color:#13599C;font-weight:700" hidden></div>
       <div class="topbar-name" id="app-nombre">Profesional</div>
     </div>
     <div class="topbar-right">
@@ -679,7 +679,7 @@ function pintarListo(mostrar) {
   if (!mostrar) { if (el) el.remove(); return; }
   if (!el) {
     el = document.createElement('div'); el.id = 'aviso-listo'; el.className = 'aviso-pendiente'; el.style.display = 'block';
-    el.style.background = '#E3F6F2';
+    el.style.background = '#E8F1FA';
     el.innerHTML = '<div class="aviso-pendiente-titulo">✅ Su cuenta está aprobada</div>' +
       '<div class="aviso-pendiente-texto">Para recibir solicitudes de pacientes cerca de usted, póngase en turno. Deje la app abierta y permita las notificaciones y la ubicación.</div>' +
       '<button class="btn-main" style="margin-top:10px" onclick="toggleDisponible()">Ponerme Disponible</button>';
@@ -889,14 +889,14 @@ function mostrarServicioActivo(s) {
     const resta = new Date(s.buscandoHasta).getTime() - Date.now();
     window.__plazoPago = setTimeout(function(){ marcarSegundoPlano(); loadInicio(); }, resta > 0 ? resta + 5000 : 25000);
   }
-  if (faltaPago) html='<div class="nota-ok" style="display:block;background:#E8F1FA;color:#0B4F8A;margin-bottom:8px">⏳ Esperando el pago del paciente'+(s.buscandoHasta ? ' (tiene hasta las '+new Date(s.buscandoHasta).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',timeZone:'America/Bogota'})+')' : '')+'. Le avisaremos cuando pague para que salga; si no paga a tiempo, usted queda libre.</div><button class="btn-estado btn-desistir" onclick="desistirServicio(\''+s.id+'\')">No puedo atenderlo</button>';
+  if (faltaPago) html='<div class="nota-ok" style="display:block;background:#E8F1FA;color:#0B508B;margin-bottom:8px">⏳ Esperando el pago del paciente'+(s.buscandoHasta ? ' (tiene hasta las '+new Date(s.buscandoHasta).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',timeZone:'America/Bogota'})+')' : '')+'. Le avisaremos cuando pague para que salga; si no paga a tiempo, usted queda libre.</div><button class="btn-estado btn-desistir" onclick="desistirServicio(\''+s.id+'\')">No puedo atenderlo</button>';
   else if (s.estado==='asignado' && s.ordenArchivoId && !s.ordenRevisada) html='<div class="nota-ok" style="display:block;background:#FFF4D9;color:#5A3E00;margin-bottom:8px">📄 Este servicio tiene orden médica. Revísela (medicamento, dosis y vía) antes de salir.</div><button class="btn-estado btn-en-camino" onclick="verOrdenMedica(\''+s.id+'\',true)">📄 Ver orden médica</button><button class="btn-estado btn-desistir" onclick="desistirServicio(\''+s.id+'\')">No puedo atenderlo</button>';
-  else if (s.estado==='asignado') html='<button class="btn-estado btn-en-camino" onclick="cambiarEstado(\''+s.id+'\',\'en_camino\')">🚗 Voy en camino</button>'+(s.ordenArchivoId?'<button class="btn-estado" style="background:#fff;color:#0B4F8A" onclick="verOrdenMedica(\''+s.id+'\')">📄 Ver orden médica</button>':'')+'<button class="btn-estado btn-desistir" onclick="desistirServicio(\''+s.id+'\')">No puedo atenderlo</button>';
+  else if (s.estado==='asignado') html='<button class="btn-estado btn-en-camino" onclick="cambiarEstado(\''+s.id+'\',\'en_camino\')">🚗 Voy en camino</button>'+(s.ordenArchivoId?'<button class="btn-estado" style="background:#fff;color:#0B508B" onclick="verOrdenMedica(\''+s.id+'\')">📄 Ver orden médica</button>':'')+'<button class="btn-estado btn-desistir" onclick="desistirServicio(\''+s.id+'\')">No puedo atenderlo</button>';
   else if (s.estado==='en_camino') html='<button class="btn-estado btn-en-curso" onclick="iniciarConCodigo(\''+s.id+'\')">▶️ Llegué: iniciar servicio</button><button class="btn-estado btn-desistir" onclick="desistirServicio(\''+s.id+'\')">No puedo atenderlo</button>';
   else if (s.estado==='en_curso') {
     if (document.getElementById('evolucion-form').style.display !== 'block') recuperarBorrador(s.id);
     document.getElementById('evolucion-form').style.display='block';
-    html='<div class="nota-ok" style="display:block;background:#E8F1FA;color:#0B4F8A">🩺 Atendiendo. Llene la nota clínica aquí abajo y toque <b>Guardar nota clínica</b>; ahí mismo le aparece el botón para completar el servicio.</div><button class="btn-estado" style="background:#fff;color:#0E8571;border:2px solid #14A38B" onclick="completarServicio(\''+s.id+'\')">Ya guardé la nota: completar servicio</button>';
+    html='<div class="nota-ok" style="display:block;background:#E8F1FA;color:#0B508B">🩺 Atendiendo. Llene la nota clínica aquí abajo y toque <b>Guardar nota clínica</b>; ahí mismo le aparece el botón para completar el servicio.</div><button class="btn-estado" style="background:#fff;color:#13599C;border:2px solid #1866B0" onclick="completarServicio(\''+s.id+'\')">Ya guardé la nota: completar servicio</button>';
   }
   btns.innerHTML=html;
 }
@@ -1270,7 +1270,7 @@ async function cargarDocumentos() {
         (req.vence ? '<label style="font-size:12px;display:block;margin-top:6px">Fecha de vencimiento <input type="date" id="vence-' + req.tipo + '" style="padding:6px;border:1px solid var(--border);border-radius:8px;background:#fff"></label>' : '') +
         '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">' +
         '<button class="btn-estado" style="margin:0;padding:8px 12px;width:auto" data-t="' + req.tipo + '" onclick="elegirDocumento(this.dataset.t)">' + (x ? '↻ Cambiar' : '⬆ Subir') + '</button>' +
-        (x && x.archivoId ? '<button class="btn-estado" style="margin:0;padding:8px 12px;width:auto;background:#fff;color:#0B4F8A;border:1px solid var(--border)" data-id="' + x.id + '" data-n="' + esc(req.nombre) + '" onclick="verArchivo(API+\'/api/profesionales/documentos/\'+this.dataset.id+\'/archivo\', token, this.dataset.n)">Ver</button>' : '') +
+        (x && x.archivoId ? '<button class="btn-estado" style="margin:0;padding:8px 12px;width:auto;background:#fff;color:#0B508B;border:1px solid var(--border)" data-id="' + x.id + '" data-n="' + esc(req.nombre) + '" onclick="verArchivo(API+\'/api/profesionales/documentos/\'+this.dataset.id+\'/archivo\', token, this.dataset.n)">Ver</button>' : '') +
         '</div></div>';
     }).join('');
   } catch (e) { el.textContent = mensajeRed(e); }
@@ -1375,7 +1375,7 @@ async function cargarGanancias() {
     const est = { liberado: '<span style="color:#B4412F">Por recibir</span>', retenido: '<span style="color:#5D6B78">Servicio sin terminar</span>', transferido: '<span style="color:#1F8A4C">✔ Recibido</span>' };
     document.getElementById('gan-lista').innerHTML = (d.items || []).length ? d.items.slice(0, 20).map(function(i){
       return '<div class="gan-item"><div>' + esc(tipoLabel(i.tipo)) + '<small>' + (i.fecha ? formatDate(i.fecha) : '') + '</small></div><div style="text-align:right"><b>' + pesos(i.valor) + '</b><small>' + (est[i.estado] || esc(i.estado || '')) + '</small>' +
-        (i.soporte ? '<small><a href="#" onclick="verSoporte(\'' + i.id + '\');return false" style="color:#0B4F8A">📄 ' + esc(i.soporte) + '</a></small>' : '') + '</div></div>';
+        (i.soporte ? '<small><a href="#" onclick="verSoporte(\'' + i.id + '\');return false" style="color:#0B508B">📄 ' + esc(i.soporte) + '</a></small>' : '') + '</div></div>';
     }).join('') : '<div class="field-hint">Aún no tiene servicios pagados.</div>';
   } catch (e) { const l = document.getElementById('gan-lista'); if (l) l.textContent = 'No se pudieron cargar sus ganancias.'; }
 }

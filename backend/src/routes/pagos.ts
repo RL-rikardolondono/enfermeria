@@ -313,10 +313,10 @@ export async function pagosRoutes(app: FastifyInstance) {
     const num = 'DS-' + String(p.soporteNumero).padStart(6, '0')
     reply.header('Content-Type', 'text/html; charset=utf-8')
     return reply.send(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${num} · Salud en Casa</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{font-family:'Public Sans',Arial,sans-serif;color:#1C2B39;max-width:760px;margin:24px auto;padding:0 16px}h1{font-family:'Barlow Condensed',Arial,sans-serif;color:#0B4F8A;margin:0}
-.cab{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:4px solid #14A38B;padding-bottom:12px;margin-bottom:16px}table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border:1px solid #DCE5EE;padding:8px;text-align:left;font-size:14px}th{background:#E8F1FA}
-.tot{font-size:18px;font-weight:bold;color:#0B4F8A}.nota{font-size:12px;color:#5D6B78;margin-top:18px;line-height:1.5}.firmas{display:flex;gap:40px;margin-top:50px}.firmas div{flex:1;border-top:1px solid #1C2B39;padding-top:6px;font-size:13px}
-button{background:#0B4F8A;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;cursor:pointer}@media print{button{display:none}}</style></head><body>
+<style>body{font-family:'Public Sans',Arial,sans-serif;color:#1C2B39;max-width:760px;margin:24px auto;padding:0 16px}h1{font-family:'Barlow Condensed',Arial,sans-serif;color:#0B508B;margin:0}
+.cab{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:4px solid #1866B0;padding-bottom:12px;margin-bottom:16px}table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border:1px solid #DCE5EE;padding:8px;text-align:left;font-size:14px}th{background:#E8F1FA}
+.tot{font-size:18px;font-weight:bold;color:#0B508B}.nota{font-size:12px;color:#5D6B78;margin-top:18px;line-height:1.5}.firmas{display:flex;gap:40px;margin-top:50px}.firmas div{flex:1;border-top:1px solid #1C2B39;padding-top:6px;font-size:13px}
+button{background:#0B508B;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;cursor:pointer}@media print{button{display:none}}</style></head><body>
 <button onclick="print()">🖨 Imprimir o guardar en PDF</button>
 <div class="cab"><div><h1>Documento soporte de pago</h1><div>Pago a profesional independiente · Salud en Casa</div></div><div style="text-align:right"><b style="font-size:20px">${num}</b><br>Fecha: ${e(f(p.transferidoEn))}</div></div>
 <table><tr><th colspan="2">Quien paga</th></tr><tr><td>Razón social</td><td>Reina Elizabeth IPS S.A.S. (Clínica Reina Elizabeth IPS)</td></tr><tr><td>NIT</td><td>901074496-5</td></tr><tr><td>Dirección</td><td>Calle 22 No. 18-18, Santa Marta (Magdalena) · WhatsApp 312 888 6611</td></tr></table>

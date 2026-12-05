@@ -28,10 +28,10 @@ async function avisarVerificacion(profesionalId: string, estado: 'aprobado' | 'r
   notificarUsuario(p.usuario.id, { titulo, cuerpo, url }).catch(() => {})
   enviarCorreo(p.usuario.email, titulo, `
     <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#1C2B39">
-      <div style="background:#0B4F8A;color:#fff;padding:14px 18px;border-bottom:4px solid #14A38B;font-size:20px;font-weight:bold">Salud en Casa <span style="font-weight:normal;font-size:13px;opacity:.8">· Clínica Reina Elizabeth IPS</span></div>
+      <div style="background:#0B508B;color:#fff;padding:14px 18px;border-bottom:4px solid #1866B0;font-size:20px;font-weight:bold">Salud en Casa <span style="font-weight:normal;font-size:13px;opacity:.8">· Clínica Reina Elizabeth IPS</span></div>
       <div style="padding:18px">
         <p>Hola, ${nombre}.</p><p>${cuerpo}</p>
-        ${estado === 'aprobado' ? `<p><a href="${url}" style="display:inline-block;background:#0B4F8A;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Abrir la app</a></p>` : ''}
+        ${estado === 'aprobado' ? `<p><a href="${url}" style="display:inline-block;background:#0B508B;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Abrir la app</a></p>` : ''}
       </div>
       <p style="font-size:11px;color:#8A979D;text-align:center;border-top:1px solid #DCE5EE;padding-top:10px">Tecnología SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758</p>
     </div>`).catch(() => {})

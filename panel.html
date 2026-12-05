@@ -8,16 +8,16 @@
 <style>
   :root {
     --cream:#F4F8FB;--warm-white:#FFFFFF;--ink:#1C2B39;--ink-light:#1C2B39;
-    --muted:#5D6B78;--border:#DCE5EE;--teal:#0B4F8A;--teal-light:#1867B0;
-    --teal-pale:#E8F1FA;--amber:#0E8571;--amber-pale:#E3F6F2;--red:#B4412F;
-    --red-pale:#F8E4E0;--blue:#1867B0;--blue-pale:#E8F1FA;--gold:#14A38B;--green:#1F8A4C;
+    --muted:#5D6B78;--border:#DCE5EE;--teal:#0B508B;--teal-light:#1866B0;
+    --teal-pale:#E8F1FA;--amber:#13599C;--amber-pale:#E8F1FA;--red:#B4412F;
+    --red-pale:#F8E4E0;--blue:#1866B0;--blue-pale:#E8F1FA;--gold:#1866B0;--green:#1F8A4C;
     --shadow-lg:0 8px 32px rgba(28,43,57,0.12);--shadow-md:0 4px 16px rgba(28,43,57,0.10);
     --radius:12px;--radius-sm:8px;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   body{font-family:'Public Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;}
   #login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--ink);position:relative;overflow:hidden;}
-  #login-screen::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(20,163,139,0.3) 0%,transparent 70%);top:-200px;right:-100px;}
+  #login-screen::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(24,102,176,0.3) 0%,transparent 70%);top:-200px;right:-100px;}
   .login-card{background:var(--warm-white);border-radius:20px;padding:48px;width:100%;max-width:420px;position:relative;z-index:1;box-shadow:var(--shadow-lg);animation:fadeUp 0.6s ease;}
   @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
   .login-logo{display:flex;align-items:center;gap:12px;margin-bottom:32px;}
@@ -109,8 +109,8 @@
   .section{display:none;}
   .section.active{display:block;}
   .mono{font-family:'Public Sans',monospace;font-size:12px;}
-  .api-url-bar{background:#E8F1FA;color:#0B4F8A;font-family:'Public Sans',monospace;font-size:12px;padding:10px 16px;border-radius:var(--radius-sm);margin-bottom:24px;display:flex;align-items:center;gap:10px;}
-  .api-url-dot{width:8px;height:8px;background:#14A38B;border-radius:50%;}
+  .api-url-bar{background:#E8F1FA;color:#0B508B;font-family:'Public Sans',monospace;font-size:12px;padding:10px 16px;border-radius:var(--radius-sm);margin-bottom:24px;display:flex;align-items:center;gap:10px;}
+  .api-url-dot{width:8px;height:8px;background:#1866B0;border-radius:50%;}
   .token-display{background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;font-family:'Public Sans',monospace;font-size:11px;color:var(--muted);word-break:break-all;margin-top:12px;}
   @media(max-width:900px){.stats-grid{grid-template-columns:1fr 1fr;}.grid-2{grid-template-columns:1fr;}
     .main-layout{flex-direction:column}
@@ -122,12 +122,12 @@
     table{display:block;overflow-x:auto;white-space:nowrap}}
   @media(max-width:480px){.stats-grid{grid-template-columns:1fr}.login-card{padding:28px 20px}}
   /* Paleta institucional */
-  #login-screen{background:linear-gradient(160deg,#0B4F8A,#0B4F8A 60%,#1867B0)}
-  #login-screen::before{background:radial-gradient(circle,rgba(20,163,139,0.18) 0%,transparent 70%)}
+  #login-screen{background:linear-gradient(160deg,#0B508B,#0B508B 60%,#1866B0)}
+  #login-screen::before{background:radial-gradient(circle,rgba(24,102,176,0.18) 0%,transparent 70%)}
   .topbar{background:#fff;color:var(--ink);border-bottom:0;box-shadow:0 2px 14px rgba(28,43,57,.08)}
-  .topbar-logo{color:#0B4F8A}.topbar-user{color:var(--ink-light)}
-  .btn-logout{background:#E8F1FA;color:#0B4F8A;font-weight:600}.btn-logout:hover{background:#DCE5EE}
-  .nav-item.active{background:#E3F6F2;color:#0E8571}
+  .topbar-logo{color:#0B508B}.topbar-user{color:var(--ink-light)}
+  .btn-logout{background:#E8F1FA;color:#0B508B;font-weight:600}.btn-logout:hover{background:#DCE5EE}
+  .nav-item.active{background:#E8F1FA;color:#13599C}
   .login-title,.page-title{letter-spacing:.01em}.page-title{font-size:32px}.login-title{font-size:32px}
   .topbar-logo{font-size:21px;letter-spacing:.02em}
   /* En el celular las tablas se ven como tarjetas (cada dato con el nombre de su columna) */
@@ -141,10 +141,10 @@
     .table-wrap tr.fila-unica td{display:block;text-align:center}
     .table-wrap td .profile-cell{justify-content:flex-end}
   }
-  .user-rol{font-size:11px;color:#0E8571;font-weight:700;display:block;line-height:1.1}
+  .user-rol{font-size:11px;color:#13599C;font-weight:700;display:block;line-height:1.1}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip-sel{border:1.5px solid #DCE5EE;background:#fff;color:#1C2B39;border-radius:999px;padding:5px 11px;font:600 12px 'Public Sans',sans-serif;cursor:pointer}
-  .chip-sel.on{background:#14A38B;border-color:#14A38B;color:#fff}
+  .chip-sel.on{background:#1866B0;border-color:#1866B0;color:#fff}
 [hidden]{display:none!important}
 </style>
 <script src="comun.js?v=20261022c" data-rol="admin"></script>
@@ -871,7 +871,7 @@ async function loadPagos(pagina, filtro) {
     var r = res[k] || {_count:{_all:0}, _sum:{}};
     if ((k === 'revisar' || k === 'reembolsado') && !r._count._all) return '';
     var valor = k === 'liberado' || k === 'transferido' ? r._sum.valorProfesional : r._sum.monto;
-    return '<div class="stat-card" role="button" tabindex="0" title="Ver solo estos pagos" style="cursor:pointer;' + (filtroPagos === k ? 'outline:3px solid #14A38B' : '') + '" onclick="loadPagos(1,\'' + (filtroPagos === k ? '' : k) + '\')"><div class="stat-label">' + ETIQUETA_LIQ[k][0] + '</div><div class="stat-value" style="font-size:26px">' + cop(valor) + '</div><div class="stat-change">' + r._count._all + ' servicio(s)</div></div>';
+    return '<div class="stat-card" role="button" tabindex="0" title="Ver solo estos pagos" style="cursor:pointer;' + (filtroPagos === k ? 'outline:3px solid #1866B0' : '') + '" onclick="loadPagos(1,\'' + (filtroPagos === k ? '' : k) + '\')"><div class="stat-label">' + ETIQUETA_LIQ[k][0] + '</div><div class="stat-value" style="font-size:26px">' + cop(valor) + '</div><div class="stat-change">' + r._count._all + ' servicio(s)</div></div>';
   }).join('');
   if (!data.items.length) { tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted)">' + (filtroPagos ? 'No hay pagos en «' + ETIQUETA_LIQ[filtroPagos][0] + '». <button class="btn btn-sm" onclick="loadPagos(1,\'\')">Ver todos</button>' : 'Aún no hay pagos aprobados.') + '</td></tr>'; return; }
   tbody.innerHTML = data.items.map(function(p){
@@ -1530,7 +1530,7 @@ async function loadFacturacion(pagina, filtro) {
     var bf = document.getElementById('badge-facturas'); if (bf) { bf.textContent = falt; bf.style.display = falt ? 'inline-block' : 'none'; }
     document.getElementById('fia-resumen').innerHTML = ['pendiente', 'faltan_datos', 'rechazada', 'emitida', 'anulada'].map(function (k) {
       var x = c[k]; if ((k === 'anulada' || k === 'rechazada') && !x) return '';
-      return '<div class="stat-card" role="button" tabindex="0" style="cursor:pointer;' + (filtroFacturas === k ? 'outline:3px solid #14A38B' : '') + '" onclick="loadFacturacion(1,\'' + (filtroFacturas === k ? '' : k) + '\')"><div class="stat-label">' + FIA_ESTADO[k][0] + '</div><div class="stat-value" style="font-size:26px">' + (x ? x._count._all : 0) + '</div><div class="stat-change">' + cop(x ? x._sum.total : 0) + '</div></div>';
+      return '<div class="stat-card" role="button" tabindex="0" style="cursor:pointer;' + (filtroFacturas === k ? 'outline:3px solid #1866B0' : '') + '" onclick="loadFacturacion(1,\'' + (filtroFacturas === k ? '' : k) + '\')"><div class="stat-label">' + FIA_ESTADO[k][0] + '</div><div class="stat-value" style="font-size:26px">' + (x ? x._count._all : 0) + '</div><div class="stat-change">' + cop(x ? x._sum.total : 0) + '</div></div>';
     }).join('');
   }
   var tb = document.getElementById('fia-tbody');

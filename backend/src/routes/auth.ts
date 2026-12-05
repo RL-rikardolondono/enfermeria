@@ -274,10 +274,10 @@ function correoBienvenida(nombre: string, rol: string) {
     ? ['Entre a la app y suba sus documentos (Perfil → Mis documentos): foto, cédula, título, RETHUS, póliza y vacunas.', 'En Perfil → «Cómo recibir mis pagos», diga dónde le pagamos y su cédula.', 'La Clínica Reina Elizabeth IPS revisa y aprueba su cuenta; le avisamos por correo.', 'Toque «Disponible» cuando quiera recibir solicitudes de pacientes.']
     : ['Toque «Solicitar servicio» y elija lo que necesita.', 'Escriba la dirección y si es para ya o para otro día.', 'Elija al profesional entre los que se ofrecen y pague por la app.', 'Siga el avance y, al terminar, califique la atención.']
   return `<div style="font-family:Arial,sans-serif;color:#1C2B39;max-width:560px">
-    <h2 style="color:#0B4F8A;margin:0 0 6px">Bienvenida(o) a Salud en Casa</h2>
+    <h2 style="color:#0B508B;margin:0 0 6px">Bienvenida(o) a Salud en Casa</h2>
     <p>Hola, ${esc(nombre.split(' ')[0] || nombre)}. Su cuenta ${pro ? 'de profesional ' : ''}quedó creada. ${pro ? 'Así empieza a trabajar:' : 'Así pide atención en casa:'}</p>
     <ol>${pasos.map((x) => '<li style="margin:4px 0">' + x + '</li>').join('')}</ol>
-    <p><a href="${url}" style="background:#14A38B;color:#fff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Abrir la app</a></p>
+    <p><a href="${url}" style="background:#1866B0;color:#fff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Abrir la app</a></p>
     <p style="font-size:13px;color:#5D6B78">Si usted no creó esta cuenta, escríbanos al WhatsApp de la IPS 312 888 6611.</p>
     <p style="font-size:12px;color:#5D6B78">Clínica Reina Elizabeth IPS · Tecnología SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758</p>
   </div>`

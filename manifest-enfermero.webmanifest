@@ -4,7 +4,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F4F8FB",
-  "theme_color": "#0B4F8A",
+  "theme_color": "#0B508B",
   "scope": "./app-enfermero.html",
   "categories": [
     "medical",

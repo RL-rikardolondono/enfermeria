@@ -71,11 +71,11 @@ export async function enviarEnlaceClave(usuario: { id: string; email: string; ro
   setImmediate(() => {
     enviarCorreo(para, paraDueno ? 'Contraseña de ' + cuenta + ' · Salud en Casa' : 'Su contraseña · Salud en Casa', `
       <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#1C2B39">
-        <div style="background:#0B4F8A;color:#fff;padding:14px 18px;border-bottom:4px solid #14A38B;font-size:20px;font-weight:bold">Salud en Casa <span style="font-weight:normal;font-size:13px;opacity:.8">· Clínica Reina Elizabeth IPS</span></div>
+        <div style="background:#0B508B;color:#fff;padding:14px 18px;border-bottom:4px solid #1866B0;font-size:20px;font-weight:bold">Salud en Casa <span style="font-weight:normal;font-size:13px;opacity:.8">· Clínica Reina Elizabeth IPS</span></div>
         <div style="padding:18px">
-          <h2 style="color:#0B4F8A;margin-top:0">Crear contraseña nueva</h2>
+          <h2 style="color:#0B508B;margin-top:0">Crear contraseña nueva</h2>
           ${intro}
-          <p><a href="${enlace}" style="display:inline-block;background:#0B4F8A;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Crear contraseña nueva</a></p>
+          <p><a href="${enlace}" style="display:inline-block;background:#0B508B;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Crear contraseña nueva</a></p>
           <p style="font-size:13px;color:#5D6B78">El enlace vence en 1 hora y solo sirve una vez. Si usted no lo pidió, ignore este correo: su contraseña actual sigue funcionando.</p>
           <p style="font-size:13px;color:#5D6B78">¿Necesita ayuda? Escríbanos al WhatsApp <a href="https://wa.me/573128886611" style="color:#1F8A4C">312 888 6611</a>.</p>
         </div>

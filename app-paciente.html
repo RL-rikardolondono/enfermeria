@@ -10,11 +10,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Salud en Casa">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#0B4F8A">
+<meta name="theme-color" content="#0B508B">
 <title>Salud en Casa · Pacientes</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#0B4F8A;--teal-light:#1867B0;--teal-pale:#E8F1FA;--teal-dark:#0B4F8A;--cream:#F4F8FB;--ink:#1C2B39;--ink-light:#1C2B39;--muted:#5D6B78;--border:#DCE5EE;--amber:#0E8571;--amber-pale:#E3F6F2;--red:#B4412F;--red-pale:#F8E4E0;--green:#1F8A4C;--green-pale:#E3F6F2;--shadow:0 2px 12px rgba(28,43,57,0.10);--radius:16px;--radius-sm:10px;--safe-bottom:env(safe-area-inset-bottom,16px)}
+:root{--teal:#0B508B;--teal-light:#1866B0;--teal-pale:#E8F1FA;--teal-dark:#0B508B;--cream:#F4F8FB;--ink:#1C2B39;--ink-light:#1C2B39;--muted:#5D6B78;--border:#DCE5EE;--amber:#13599C;--amber-pale:#E8F1FA;--red:#B4412F;--red-pale:#F8E4E0;--green:#1F8A4C;--green-pale:#E8F1FA;--shadow:0 2px 12px rgba(28,43,57,0.10);--radius:16px;--radius-sm:10px;--safe-bottom:env(safe-area-inset-bottom,16px)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:'Public Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;max-width:430px;margin:0 auto;overflow-x:hidden}
 .screen{display:none;min-height:100vh;flex-direction:column}.screen.active{display:flex}
@@ -84,39 +84,39 @@ body{font-family:'Public Sans',sans-serif;background:var(--cream);color:var(--in
 .btn-pago{width:100%;margin-top:8px;padding:11px;background:var(--teal);color:white;border:none;border-radius:var(--radius-sm);font-family:'Public Sans',sans-serif;font-size:13px;font-weight:800;cursor:pointer}
 .splash-text h1,.auth-header h1,.hero-card h2,.section-title,.step-title,.profile-name,.success-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.01em}
 .splash-text h1{font-size:34px}.auth-header h1{font-size:30px}.hero-card h2{font-size:24px}.section-title{font-size:20px}.step-title{font-size:24px}.success-title{font-size:28px}
-.auth-header{border-bottom:0}.hero-card{background:linear-gradient(135deg,#0B4F8A,#1867B0)}
+.auth-header{border-bottom:0}.hero-card{background:linear-gradient(135deg,#0B508B,#1866B0)}
 .btn-main:disabled{cursor:not-allowed}
 .check-legal{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-light);margin:6px 0 4px;line-height:1.45}
-.check-legal input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#0B4F8A}
+.check-legal input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#0B508B}
 .check-legal a{color:var(--teal);font-weight:700}
 .wa-servicio{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:700;color:#1F8A4C;text-decoration:none}
 .btn-wa-grande{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:#1F8A4C;color:#fff;border-radius:12px;font-weight:800;font-size:15px;text-decoration:none;margin-top:10px}
 #screen-app{padding-bottom:calc(140px + var(--safe-bottom))}
 .srv-prof{font-size:12px;color:var(--ink-light);margin-top:6px}
 .info-value{text-align:right;margin-left:12px;overflow-wrap:anywhere}
-.btn-sec{background:#E8F1FA!important;color:#0B4F8A!important}
+.btn-sec{background:#E8F1FA!important;color:#0B508B!important}
 .btn-cancelar{background:#F8E4E0!important;color:#B4412F!important}
 .nota-item{border-top:1px solid #DCE5EE;padding:10px 0;font-size:14px;display:grid;gap:4px}
 .nota-fecha{font-size:12px;color:#5D6B78;font-weight:700}
 .nota-vitales{background:#F4F8FB;border-radius:8px;padding:8px 10px;font-size:13px}
 .disp-box{border-radius:var(--radius-sm);padding:14px;margin-bottom:16px;font-size:13px;line-height:1.5;font-weight:600}
-.disp-ok{background:#E3F6F2;color:#0E8571}.disp-no{background:#F8E4E0;color:#B4412F}.disp-esp{background:#E8F1FA;color:#0B4F8A}
+.disp-ok{background:#E8F1FA;color:#13599C}.disp-no{background:#F8E4E0;color:#B4412F}.disp-esp{background:#E8F1FA;color:#0B508B}
 .busq-head{background:#fff;border:1px solid #DCE5EE;border-radius:16px;padding:18px;text-align:center;margin-bottom:14px}
-.busq-cuenta{font:700 40px "Barlow Condensed",sans-serif;color:#0B4F8A;line-height:1}
+.busq-cuenta{font:700 40px "Barlow Condensed",sans-serif;color:#0B508B;line-height:1}
 .busq-texto{font-size:13px;color:#5D6B78;margin-top:6px}
 .oferta{background:#fff;border:1px solid #DCE5EE;border-radius:14px;padding:14px;margin-bottom:10px}
 .oferta-nombre{font-weight:800;font-size:15px;color:#1C2B39}.oferta-sub{font-size:12px;color:#5D6B78;margin:2px 0 8px}
 .oferta-est{color:#E0A100;font-size:15px;letter-spacing:1px}.oferta-op{font-size:12px;color:#1C2B39;background:#F4F8FB;border-radius:8px;padding:8px;margin-top:6px}
 .cal-check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#1C2B39;margin:8px 0;text-align:left;cursor:pointer}
-.cal-check input{margin-top:3px;width:18px;height:18px;accent-color:#14A38B}
+.cal-check input{margin-top:3px;width:18px;height:18px;accent-color:#1866B0}
 .cal-txt{width:100%;padding:12px;border:1.5px solid #DCE5EE;border-radius:10px;font-family:"Public Sans",sans-serif;font-size:13px;resize:none;height:80px;outline:none;margin-bottom:8px;box-sizing:border-box}
-.topbar-rol{font-size:12px;color:#0E8571;font-weight:700;margin-top:2px}
-.nota-sec{margin-top:10px}.nota-sec b{display:block;color:#0B4F8A;font-size:13px;margin-bottom:2px}
+.topbar-rol{font-size:12px;color:#13599C;font-weight:700;margin-top:2px}
+.nota-sec{margin-top:10px}.nota-sec b{display:block;color:#0B508B;font-size:13px;margin-bottom:2px}
 .recibido{margin-top:12px;border-top:1px solid #DCE5EE;padding-top:10px;font-size:13px}.recibido img{display:block;max-width:240px;width:100%;border:1px solid #DCE5EE;border-radius:8px;background:#fff;margin-top:6px}
-.cuando-opciones{display:flex;gap:8px}.cuando-op{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font:700 15px 'Public Sans',sans-serif;color:var(--ink);cursor:pointer}.cuando-op.on{border-color:#14A38B;background:#E3F6F2;color:#0E8571}
-.progreso{margin:10px 0 4px;padding:12px;border-radius:12px;background:#F4F8FB;border:1px solid #DCE5EE}.progreso ol{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;position:relative}.progreso ol:before{content:'';position:absolute;top:13px;left:12%;right:12%;height:3px;background:#DCE5EE}.progreso li{flex:1;text-align:center;font-size:11px;color:#5D6B78;position:relative;font-weight:600}.progreso li i{display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin:0 auto 4px;border-radius:50%;background:#fff;border:3px solid #DCE5EE;font-style:normal;font-size:13px;position:relative}.progreso li.hecho i{background:#14A38B;border-color:#14A38B;color:#fff}.progreso li.ahora i{border-color:#0B4F8A;background:#E8F1FA;animation:latir 1.4s infinite}.progreso li.ahora{color:#0B4F8A;font-weight:800}.progreso .prog-txt{margin-top:10px;font-size:13px;color:#1C2B39;text-align:center}@keyframes latir{0%,100%{box-shadow:0 0 0 0 rgba(11,79,138,.35)}50%{box-shadow:0 0 0 7px rgba(11,79,138,0)}}
-.codigo-llegada{margin-top:8px;padding:10px 12px;border-radius:12px;background:#E8F1FA;color:#0B4F8A;font-size:13px}.codigo-llegada b{display:block;font:800 30px 'Barlow Condensed',sans-serif;letter-spacing:8px;color:#0B4F8A}
-.prof-foto{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #E3F6F2;float:right;margin-left:10px}
+.cuando-opciones{display:flex;gap:8px}.cuando-op{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--border);background:#fff;font:700 15px 'Public Sans',sans-serif;color:var(--ink);cursor:pointer}.cuando-op.on{border-color:#1866B0;background:#E8F1FA;color:#13599C}
+.progreso{margin:10px 0 4px;padding:12px;border-radius:12px;background:#F4F8FB;border:1px solid #DCE5EE}.progreso ol{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;position:relative}.progreso ol:before{content:'';position:absolute;top:13px;left:12%;right:12%;height:3px;background:#DCE5EE}.progreso li{flex:1;text-align:center;font-size:11px;color:#5D6B78;position:relative;font-weight:600}.progreso li i{display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin:0 auto 4px;border-radius:50%;background:#fff;border:3px solid #DCE5EE;font-style:normal;font-size:13px;position:relative}.progreso li.hecho i{background:#1866B0;border-color:#1866B0;color:#fff}.progreso li.ahora i{border-color:#0B508B;background:#E8F1FA;animation:latir 1.4s infinite}.progreso li.ahora{color:#0B508B;font-weight:800}.progreso .prog-txt{margin-top:10px;font-size:13px;color:#1C2B39;text-align:center}@keyframes latir{0%,100%{box-shadow:0 0 0 0 rgba(11,79,138,.35)}50%{box-shadow:0 0 0 7px rgba(11,79,138,0)}}
+.codigo-llegada{margin-top:8px;padding:10px 12px;border-radius:12px;background:#E8F1FA;color:#0B508B;font-size:13px}.codigo-llegada b{display:block;font:800 30px 'Barlow Condensed',sans-serif;letter-spacing:8px;color:#0B508B}
+.prof-foto{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #E8F1FA;float:right;margin-left:10px}
 .srv-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.srv-acc .btn-pago{flex:1;margin-top:0}
 .guia-fondo{position:fixed;inset:0;background:rgba(28,43,57,.55);z-index:10000;display:flex;align-items:flex-end;justify-content:center}
 .guia{background:#fff;width:100%;max-width:430px;border-radius:18px 18px 0 0;padding:22px 20px calc(20px + var(--safe-bottom));max-height:92vh;overflow:auto}
@@ -512,7 +512,7 @@ async function loadServiciosRecientes() {
     pagosEnLinea = !!data.pagosEnLinea;
     var items = data.items || data; window.__ultimosServicios = items;
     if (!items.length) { el.innerHTML = '<div class="empty"><div class="empty-icon">&#x1F4CB;</div><div class="empty-text">No tiene servicios aún</div></div>'; return; }
-    var msgs = {asignado:['Profesional confirmado. Pronto saldrá hacia su domicilio','#1F8A4C'],en_camino:['El profesional está en camino','#0E8571'],en_curso:['El servicio ha comenzado','#0B4F8A'],completado:['Servicio completado','#1F8A4C'],cancelado:['Servicio cancelado','#B4412F']};
+    var msgs = {asignado:['Profesional confirmado. Pronto saldrá hacia su domicilio','#1F8A4C'],en_camino:['El profesional está en camino','#13599C'],en_curso:['El servicio ha comenzado','#0B508B'],completado:['Servicio completado','#1F8A4C'],cancelado:['Servicio cancelado','#B4412F']};
     items.forEach(function(s) {
       var antes = lastEstados[s.id];
       if (antes && antes !== s.estado && msgs[s.estado]) mostrarNotif(s.estado === 'asignado' && pagosEnLinea && !(s.pago && s.pago.estado === 'aprobado') ? 'Profesional confirmado. Pague para que salga hacia su domicilio.' : msgs[s.estado][0], msgs[s.estado][1]);
@@ -556,7 +556,7 @@ function servicioItem(s) {
   var badge = estadoBadge(s.estado);
   var extra = '';
   var activo = ['asignado','en_camino','en_curso'].indexOf(s.estado) >= 0;
-  if (s.programadoPara && ['pendiente','asignado','en_camino','en_curso'].indexOf(s.estado) >= 0) extra += '<div class="srv-prof" style="color:#0B4F8A">&#x1F4C5; Cita: <b>'+escapeHtml(fechaCita(s.programadoPara))+'</b></div>';
+  if (s.programadoPara && ['pendiente','asignado','en_camino','en_curso'].indexOf(s.estado) >= 0) extra += '<div class="srv-prof" style="color:#0B508B">&#x1F4C5; Cita: <b>'+escapeHtml(fechaCita(s.programadoPara))+'</b></div>';
   if (s.profesional && s.profesional.usuario && ['asignado','en_camino','en_curso','completado'].indexOf(s.estado) >= 0) {
     extra += '<div class="srv-prof">'+(activo ? '<img class="prof-foto" hidden alt="Foto del profesional" data-foto-prof="'+s.profesional.id+'">' : '')+'Profesional: <b>'+escapeHtml(s.profesional.usuario.nombreCompleto)+'</b>'+(s.profesional.especialidad?' · '+escapeHtml(s.profesional.especialidad):'')+'</div>';
   }
@@ -581,7 +581,7 @@ function servicioItem(s) {
   if (s.monto) extra += '<div class="srv-prof">Valor: <b>$'+Number(s.monto).toLocaleString('es-CO')+'</b>'+(pagado ? ' · pagado':'')+'</div>';
   if (pagosEnLinea && s.estado === 'asignado' && !pagado) {
     if (pagoEnProceso(s.id)) {
-      extra += '<div class="srv-prof" style="color:#0B4F8A"><b>Pago en proceso</b>. Si ya pagó (por ejemplo con PSE o Nequi), la confirmación puede tardar unos minutos. No pague de nuevo.</div>';
+      extra += '<div class="srv-prof" style="color:#0B508B"><b>Pago en proceso</b>. Si ya pagó (por ejemplo con PSE o Nequi), la confirmación puede tardar unos minutos. No pague de nuevo.</div>';
       extra += '<button class="btn-pago btn-sec" data-sid="'+s.id+'" onclick="pagarConBold(this.dataset.sid,this)">No alcancé a pagar: pagar ahora</button>';
     } else {
       extra += '<div class="srv-prof" style="color:#B4412F"><b>Falta el pago</b>' + (s.buscandoHasta ? ' · tiene hasta las ' + horaCorta(s.buscandoHasta) : '') + '. El profesional sale cuando se confirme. Puede pagar con tarjeta, PSE, Nequi o llave Bre-B.</div>';
@@ -596,7 +596,7 @@ function servicioItem(s) {
     if (s.calificacion) {
       var stars = '';
       for(var i=0;i<s.calificacion;i++) stars += '&#x2605;';
-      extra += '<div style="font-size:12px;color:#0E8571;margin-top:6px;font-weight:700">'+stars+' Calificado</div>' + (s.comentarioCalificacion ? '<div class="srv-prof" style="font-style:italic">"'+escapeHtml(s.comentarioCalificacion)+'"</div>' : '');
+      extra += '<div style="font-size:12px;color:#13599C;margin-top:6px;font-weight:700">'+stars+' Calificado</div>' + (s.comentarioCalificacion ? '<div class="srv-prof" style="font-style:italic">"'+escapeHtml(s.comentarioCalificacion)+'"</div>' : '');
     } else {
       var infoCal = tipoLabel(s.tipo) + (s.profesional && s.profesional.usuario ? ' · ' + s.profesional.usuario.nombreCompleto : '') + (s.fechaFin ? ' · ' + fechaCO(s.fechaFin) : '');
       extra += '<button class="btn-pago" data-sid="'+s.id+'" data-info="'+escapeHtml(infoCal)+'" style="margin-top:6px" onclick="mostrarCalificacion(this.dataset.sid,this.dataset.info)">&#x2B50; Calificar servicio</button>';
@@ -605,10 +605,10 @@ function servicioItem(s) {
   if (s.estado === 'cancelado' && s.notas) extra += '<div class="srv-prof" style="color:#5D6B78">'+escapeHtml(s.notas)+'</div>';
   // Cancelado después de pagar: decirle qué pasa con su dinero
   if (s.estado === 'cancelado' && s.pago && s.pago.estado === 'reembolsado') extra += '<div class="srv-prof" style="color:#1F8A4C"><b>La IPS ya le devolvió su pago</b> por el mismo medio con que pagó. Según su banco, puede tardar unos días en verse.</div>';
-  else if (s.estado === 'cancelado' && s.pago && s.pago.estado === 'aprobado' && s.pago.estadoLiquidacion === 'reembolso') extra += '<div class="srv-prof" style="color:#0B4F8A"><b>Su dinero se le devuelve.</b> La IPS hace la devolución por el mismo medio con que pagó; según su banco puede tardar de 3 a 15 días hábiles. Si el profesional ya iba en camino, la IPS le avisará si descuenta el desplazamiento. Dudas: WhatsApp de la IPS.</div>';
+  else if (s.estado === 'cancelado' && s.pago && s.pago.estado === 'aprobado' && s.pago.estadoLiquidacion === 'reembolso') extra += '<div class="srv-prof" style="color:#0B508B"><b>Su dinero se le devuelve.</b> La IPS hace la devolución por el mismo medio con que pagó; según su banco puede tardar de 3 a 15 días hábiles. Si el profesional ya iba en camino, la IPS le avisará si descuenta el desplazamiento. Dudas: WhatsApp de la IPS.</div>';
   if (s.estado === 'pendiente') {
     var n = (s._count && s._count.ofertas) || 0;
-    extra += '<div class="srv-prof" style="color:#0B4F8A"><b>Buscando profesional</b>' + (n ? ' · ' + n + (n === 1 ? ' se ofreció' : ' se ofrecieron') : '') + '</div>';
+    extra += '<div class="srv-prof" style="color:#0B508B"><b>Buscando profesional</b>' + (n ? ' · ' + n + (n === 1 ? ' se ofreció' : ' se ofrecieron') : '') + '</div>';
     extra += '<button class="btn-pago" data-sid="'+s.id+'" onclick="abrirBusqueda(this.dataset.sid)">&#x1F465; Ver y elegir profesional</button>';
   }
   if (['completado','cancelado','en_curso','en_camino'].indexOf(s.estado) >= 0) {
@@ -715,7 +715,7 @@ async function verNotaClinica(id) {
         (ev.recomendaciones?'<div class="nota-sec"><b>Recomendaciones</b>'+escapeHtml(ev.recomendaciones)+'</div>':'') + '</div>';
     }).join('') : '<p>Este servicio no tiene nota clínica registrada.</p>';
     var rc = data.recibido;
-    if (rc) html += '<div class="recibido"><b style="color:#0B4F8A">Recibido del servicio</b>' +
+    if (rc) html += '<div class="recibido"><b style="color:#0B508B">Recibido del servicio</b>' +
       (rc.firma && /^data:image\/png;base64,[A-Za-z0-9+\/]+={0,2}$/.test(rc.firma) ? '<div>Firmó: '+escapeHtml(rc.nombre||'')+' · '+formatDate(rc.fecha)+'</div><img alt="Firma" src="'+rc.firma+'">' : '<div>Sin firma: '+escapeHtml(rc.motivo||'')+'</div>') + '</div>';
     var fondo = document.createElement('div');
     fondo.className = 'sec-modal-fondo';
@@ -732,10 +732,10 @@ function imprimirNota(id, cuerpo) {
   var sv = (window.__ultimosServicios || []).filter(function(x){ return x.id === id; })[0] || {};
   var pac = sv.paciente ? (sv.paciente.nombreCompleto || (sv.paciente.usuario && sv.paciente.usuario.nombreCompleto) || '') : '';
   var doc = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nota clínica · Salud en Casa</title><style>' +
-    'body{font-family:Arial,sans-serif;color:#1C2B39;max-width:760px;margin:24px auto;padding:0 18px;font-size:14px;line-height:1.5}h1{color:#0B4F8A;font-size:22px;margin:0}' +
-    '.cab{border-bottom:3px solid #14A38B;padding-bottom:10px;margin-bottom:14px}.nota-item{border:1px solid #DCE5EE;border-radius:10px;padding:12px;margin:10px 0}.nota-fecha{font-weight:bold;color:#0B4F8A}' +
+    'body{font-family:Arial,sans-serif;color:#1C2B39;max-width:760px;margin:24px auto;padding:0 18px;font-size:14px;line-height:1.5}h1{color:#0B508B;font-size:22px;margin:0}' +
+    '.cab{border-bottom:3px solid #1866B0;padding-bottom:10px;margin-bottom:14px}.nota-item{border:1px solid #DCE5EE;border-radius:10px;padding:12px;margin:10px 0}.nota-fecha{font-weight:bold;color:#0B508B}' +
     '.nota-vitales{background:#F4F8FB;border-radius:8px;padding:8px;margin:6px 0}.nota-sec b{display:block;margin-top:8px}.recibido{margin-top:12px}.recibido img{max-width:260px;border:1px solid #DCE5EE;border-radius:8px;display:block;margin-top:6px}' +
-    '.pie{margin-top:24px;font-size:11px;color:#5D6B78;border-top:1px solid #DCE5EE;padding-top:8px}.imp{background:#0B4F8A;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer}@media print{.imp{display:none}}</style></head><body>' +
+    '.pie{margin-top:24px;font-size:11px;color:#5D6B78;border-top:1px solid #DCE5EE;padding-top:8px}.imp{background:#0B508B;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer}@media print{.imp{display:none}}</style></head><body>' +
     '<button class="imp" onclick="print()">🖨 Imprimir o guardar en PDF</button>' +
     '<div class="cab"><h1>Nota clínica de atención domiciliaria</h1><div>Clínica Reina Elizabeth IPS · NIT 901074496-5 · Calle 22 No. 18-18, Santa Marta · WhatsApp 312 888 6611</div>' +
     '<div><b>Paciente:</b> ' + escapeHtml(pac) + (sv.tipo ? ' · <b>Servicio:</b> ' + escapeHtml(tipoLabelPaciente(sv.tipo)) : '') + '</div></div>' + cuerpo +
@@ -772,7 +772,7 @@ function mostrarCalificacion(servicioId, info) {
     '<textarea id="cal-queja" class="cal-txt" maxlength="2000" style="display:none" placeholder="¿Qué pasó? La IPS la revisará y se comunicará con usted."></textarea>' +
     '<label class="cal-check"><input type="checkbox" id="cal-bloquear"> No quiero que este profesional me vuelva a atender</label>';
   var btnEnviar = document.createElement('button');
-  btnEnviar.style.cssText = 'width:100%;padding:14px;background:#0B4F8A;color:white;border:none;border-radius:14px;font-family:Public Sans,sans-serif;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:8px';
+  btnEnviar.style.cssText = 'width:100%;padding:14px;background:#0B508B;color:white;border:none;border-radius:14px;font-family:Public Sans,sans-serif;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:8px';
   btnEnviar.textContent = 'Enviar calificación';
   (function(sid){ btnEnviar.onclick = function(){ enviarCalificacion(sid); }; })(servicioId);
   var btnCancelar = document.createElement('button');
@@ -1208,7 +1208,7 @@ function terminarBusqueda(s) {
     document.getElementById('busq-acciones').innerHTML = '<button class="btn-main" onclick="busquedaId=null;irInicio();showPage(\'solicitar\');document.querySelectorAll(\'.nav-btn\')[1].classList.add(\'active\')">Intentar de nuevo</button>' +
       '<a class="btn-wa-grande" target="_blank" rel="noopener" href="' + enlaceWhatsApp('Hola, pedí un servicio en Salud en Casa y no había profesionales disponibles') + '">Escribir a la IPS por WhatsApp</a>';
   } else {
-    head.style.borderColor = '#14A38B';
+    head.style.borderColor = '#1866B0';
     document.getElementById('busq-titulo').textContent = '¡Profesional confirmado!';
     document.getElementById('busq-cuenta').innerHTML = '&#x2705;';
     var debePagar = pagosEnLinea && !(s.pago && s.pago.estado === 'aprobado');
