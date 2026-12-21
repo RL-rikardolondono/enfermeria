@@ -79,7 +79,7 @@ export async function enviarEnlaceClave(usuario: { id: string; email: string; ro
           <p style="font-size:13px;color:#5D6B78">El enlace vence en 1 hora y solo sirve una vez. Si usted no lo pidió, ignore este correo: su contraseña actual sigue funcionando.</p>
           <p style="font-size:13px;color:#5D6B78">¿Necesita ayuda? Escríbanos al WhatsApp <a href="https://wa.me/573128886611" style="color:#1F8A4C">312 888 6611</a>.</p>
         </div>
-        <p style="font-size:11px;color:#8A979D;text-align:center;border-top:1px solid #DCE5EE;padding-top:10px">Tecnología SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758</p>
+        <p style="font-size:11px;color:#8A979D;text-align:center;border-top:1px solid #DCE5EE;padding-top:10px">Tecnología SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758</p>
       </div>`).catch(() => {})
   })
   return para

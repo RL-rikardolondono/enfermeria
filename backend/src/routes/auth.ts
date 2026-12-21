@@ -279,6 +279,6 @@ function correoBienvenida(nombre: string, rol: string) {
     <ol>${pasos.map((x) => '<li style="margin:4px 0">' + x + '</li>').join('')}</ol>
     <p><a href="${url}" style="background:#1866B0;color:#fff;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:bold">Abrir la app</a></p>
     <p style="font-size:13px;color:#5D6B78">Si usted no creó esta cuenta, escríbanos al WhatsApp de la IPS 312 888 6611.</p>
-    <p style="font-size:12px;color:#5D6B78">Clínica Reina Elizabeth IPS · Tecnología SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758</p>
+    <p style="font-size:12px;color:#5D6B78">Clínica Reina Elizabeth IPS · Tecnología SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758</p>
   </div>`
 }

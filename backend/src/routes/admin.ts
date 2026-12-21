@@ -33,7 +33,7 @@ async function avisarVerificacion(profesionalId: string, estado: 'aprobado' | 'r
         <p>Hola, ${nombre}.</p><p>${cuerpo}</p>
         ${estado === 'aprobado' ? `<p><a href="${url}" style="display:inline-block;background:#0B508B;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Abrir la app</a></p>` : ''}
       </div>
-      <p style="font-size:11px;color:#8A979D;text-align:center;border-top:1px solid #DCE5EE;padding-top:10px">Tecnología SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758</p>
+      <p style="font-size:11px;color:#8A979D;text-align:center;border-top:1px solid #DCE5EE;padding-top:10px">Tecnología SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758</p>
     </div>`).catch(() => {})
 }
 

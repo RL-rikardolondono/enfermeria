@@ -1176,7 +1176,7 @@ async function descargarCuentas(btn) {
   var filas = [['Nombre','Correo','Teléfono','Perfil','Contraseña creada','Último ingreso','Estado','Registro']].concat(d.items.map(function(u){
     return [u.nombreCompleto, u.email, u.telefono, PERFILES[u.rol] || u.rol, u.claveCreada ? 'Sí' : 'No', u.ultimoIngreso ? fechaHora(u.ultimoIngreso) : 'Nunca', u.estado === 'activo' ? 'Activa' : 'Bloqueada', fechaHora(u.createdAt)];
   }));
-  var csv = '\ufeff' + filas.map(function(f){ return f.map(celda).join(';'); }).join('\r\n') + '\r\n\r\nSalud en Casa · Clínica Reina Elizabeth IPS · Tecnología SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 3044375758';
+  var csv = '\ufeff' + filas.map(function(f){ return f.map(celda).join(';'); }).join('\r\n') + '\r\n\r\nSalud en Casa · Clínica Reina Elizabeth IPS · Tecnología SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 3044375758';
   var a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = 'cuentas-salud-en-casa.csv'; document.body.appendChild(a); a.click();

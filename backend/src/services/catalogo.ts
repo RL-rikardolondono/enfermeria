@@ -215,7 +215,7 @@ export async function revisarVencimientos() {
       <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#1C2B39">
         <div style="background:#0B508B;color:#fff;padding:14px 18px;border-bottom:4px solid #1866B0;font-size:20px;font-weight:bold">Salud en Casa</div>
         <div style="padding:18px"><p>Hola, ${nombre}.</p><p>${texto.replace(/[<>&"']/g, '')}</p></div>
-        <p style="font-size:11px;color:#8A979D;text-align:center;border-top:1px solid #DCE5EE;padding-top:10px">Tecnología SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758</p>
+        <p style="font-size:11px;color:#8A979D;text-align:center;border-top:1px solid #DCE5EE;padding-top:10px">Tecnología SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758</p>
       </div>`).catch(() => {})
   }
 }

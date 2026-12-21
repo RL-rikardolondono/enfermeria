@@ -29,7 +29,7 @@ function csv(filas: (string | number | null | undefined)[][]) {
     if (/^[=+\-@\t\r]/.test(t) && !/^-?\d+([.,]\d+)?$/.test(t)) t = "'" + t
     return /[";\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t
   }
-  const pie = [[], ['Generado con Salud en Casa (Clínica Reina Elizabeth IPS) el ' + col(new Date()) + '. Tecnología SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758']]
+  const pie = [[], ['Generado con Salud en Casa (Clínica Reina Elizabeth IPS) el ' + col(new Date()) + '. Tecnología SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758']]
   return '﻿' + filas.concat(pie).map((f) => f.map(celda).join(';')).join('\r\n') + '\r\n'
 }
 // Nombres para leer en Excel (en vez de los códigos internos)
@@ -182,7 +182,7 @@ export async function informesRoutes(app: FastifyInstance) {
     ])
     const ahora = new Date()
     const copia = {
-      app: 'Salud en Casa', empresa: 'Clínica Reina Elizabeth IPS', tecnologia: 'SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758',
+      app: 'Salud en Casa', empresa: 'Clínica Reina Elizabeth IPS', tecnologia: 'SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758',
       creada: ahora.toISOString(), version: 1, conArchivos: archivos === '1',
       aviso: 'Contiene datos de salud (Ley 1581 de 2012 y Res. 1995 de 1999). Guárdela en un lugar seguro y no la comparta.',
       datos: { usuarios, pacientes, profesionales, documentos, servicios, evoluciones, pagos, tarifas, ofertas, quejas, bloqueos, recibidos, ajustes, bitacora, mensajes, eventos, facturas, tracking,

@@ -746,7 +746,7 @@ function imprimirNota(id, cuerpo) {
     '<button class="imp" onclick="print()">🖨 Imprimir o guardar en PDF</button>' +
     '<div class="cab"><h1>Nota clínica de atención domiciliaria</h1><div>Clínica Reina Elizabeth IPS · NIT 901074496-5 · Calle 22 No. 18-18, Santa Marta · WhatsApp 312 888 6611</div>' +
     '<div><b>Paciente:</b> ' + escapeHtml(pac) + (sv.tipo ? ' · <b>Servicio:</b> ' + escapeHtml(tipoLabelPaciente(sv.tipo)) : '') + '</div></div>' + cuerpo +
-    '<div class="pie">Copia para el paciente generada desde Salud en Casa el ' + new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' }) + '. Documento con información de salud reservada (Ley 1581 de 2012). Tecnología SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758</div></body></html>';
+    '<div class="pie">Copia para el paciente generada desde Salud en Casa el ' + new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' }) + '. Documento con información de salud reservada (Ley 1581 de 2012). Tecnología SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758</div></body></html>';
   var u = URL.createObjectURL(new Blob([doc], { type: 'text/html' }));
   var w = window.open(u, '_blank'); if (!w) location.href = u;
   setTimeout(function(){ URL.revokeObjectURL(u); }, 120000);

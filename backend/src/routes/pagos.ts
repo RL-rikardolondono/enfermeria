@@ -327,7 +327,7 @@ button{background:#0B508B;color:#fff;border:0;border-radius:8px;padding:10px 18p
 <tr><td colspan="3" style="text-align:right" class="tot">Total pagado al profesional</td><td style="text-align:right" class="tot">${$(Number(p.valorProfesional || 0))}</td></tr></table>
 <div class="firmas"><div>Firma de quien paga (Tesorería)</div><div>Firma de quien recibe</div></div>
 <p class="nota">Soporte interno del pago a un profesional independiente no obligado a expedir factura. La transmisión del documento soporte electrónico a la DIAN se hará con Factura-IA cuando ese módulo esté activo para la IPS. Sin retenciones aplicadas en este documento; si la IPS debe practicarlas, se registran en su contabilidad.</p>
-<p class="nota" style="text-align:center;border-top:1px solid #DCE5EE;padding-top:8px">Tecnología SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758</p></body></html>`)
+<p class="nota" style="text-align:center;border-top:1px solid #DCE5EE;padding-top:8px">Tecnología SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758</p></body></html>`)
   })
 
   // PUT /api/pagos/liquidaciones/:id/reembolsado — la IPS devolvió el dinero al paciente
