@@ -357,9 +357,5 @@ FOR EACH ROW EXECUTE FUNCTION actualizar_calificacion_profesional();
 -- ============================================================
 -- DATOS INICIALES
 -- ============================================================
-INSERT INTO usuarios (id, rol, nombre_completo, telefono, email, password_hash, estado)
-VALUES (
-    uuid_generate_v4(), 'admin', 'Administrador IPS',
-    '+573000000000', 'admin@reinaelizabeth.com',
-    crypt('Admin2024!', gen_salt('bf')), 'activo'
-);
+-- (Se quitó la cuenta de ejemplo con contraseña fija. El Superadministrador lo crea el servidor al arrancar,
+--  sin contraseña usable: se crea con «¿Olvidó su contraseña?».)
