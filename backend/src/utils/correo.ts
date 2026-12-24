@@ -25,6 +25,7 @@ async function enviarConBrevo(para: string, asunto: string, html: string): Promi
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+    signal: AbortSignal.timeout(15000),
     body: JSON.stringify({
       sender: remitente(),
       to: [{ email: para }],
@@ -42,6 +43,7 @@ async function enviarConResend(para: string, asunto: string, html: string): Prom
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(15000),
     body: JSON.stringify({ from: `${r.name} <${r.email}>`, to: [para], subject: asunto, html }),
   })
   if (!res.ok) console.error('Resend respondió', res.status, await res.text())
