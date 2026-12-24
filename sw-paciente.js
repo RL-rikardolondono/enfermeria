@@ -1,5 +1,5 @@
 // Service Worker para notificaciones push — Salud en Casa · Pacientes
-const CACHE_NAME = 'salud-paciente-sw-v1';
+const CACHE_NAME = 'salud-paciente-sw-v2';
 
 self.addEventListener('install', function(event) {
   self.skipWaiting();

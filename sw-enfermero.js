@@ -1,5 +1,5 @@
 // Service Worker para notificaciones push — RE IPS Enfermeros
-const CACHE_NAME = 're-ips-sw-v3';
+const CACHE_NAME = 're-ips-sw-v4';
 
 self.addEventListener('install', function(event) {
   self.skipWaiting();
