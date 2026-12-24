@@ -218,7 +218,7 @@
   .firma-lienzo{width:100%;height:170px;background:#fff;border:2px dashed #1866B0;border-radius:10px;touch-action:none;display:block}
   .firma-campo{width:100%;padding:11px;border:1.5px solid #DCE5EE;border-radius:10px;font:500 15px 'Public Sans',sans-serif;margin-top:8px;box-sizing:border-box}
 </style>
-<script src="comun.js?v=20261113b" data-rol="profesional"></script>
+<script src="comun.js?v=20261224ecc" data-rol="profesional"></script>
 
 </head>
 <body>
@@ -256,6 +256,7 @@
     <div id="tab-registro" style="display:none">
       <div class="form-group"><label>Nombre completo *</label><input type="text" id="reg-nombre" placeholder="Ej: María García"></div>
       <div class="form-group"><label>Correo electrónico *</label><input type="email" id="reg-email" placeholder="correo@ejemplo.com"></div>
+      <div class="form-group"><label>Fecha de nacimiento</label><input type="date" id="reg-nacimiento"><div class="field-hint">La cuenta debe ser de un adulto (18 años o más)</div></div>
       <div class="form-group">
         <label>Teléfono celular *</label>
         <input type="tel" id="reg-telefono" placeholder="Ej: 3001234567">
@@ -554,6 +555,11 @@ async function doRegistro() {
   if (!telefonoRaw) { showError(errEl,'⚠️ Por favor ingrese su número de teléfono celular'); return; }
   const telefonoDigitos = telefonoRaw.replace(/\D/g,'');
   if (telefonoRaw.startsWith('+') ? (telefonoDigitos.length<8||telefonoDigitos.length>15) : !/^(3\d{9}|60\d{8})$/.test(telefonoDigitos)) { showError(errEl,'⚠️ El teléfono debe tener 10 números, por ejemplo 3001234567'); return; }
+  var nac = (document.getElementById('reg-nacimiento') || {}).value || '';
+  if (!nac) { showError(errEl,'⚠️ Escriba su fecha de nacimiento'); return; }
+  var _n = new Date(nac + 'T12:00:00'), _m = new Date(_n); _m.setFullYear(_n.getFullYear() + 18);
+  if (isNaN(_n.getTime()) || _n > new Date()) { showError(errEl,'⚠️ Revise su fecha de nacimiento'); return; }
+  if (_m > new Date()) { showError(errEl,'⚠️ Para registrarse como profesional debe ser mayor de edad.'); return; }
   if (!password) { showError(errEl,'⚠️ Por favor ingrese una contraseña'); return; }
   if (password.length<10) { showError(errEl,'⚠️ La contraseña debe tener mínimo 10 caracteres'); return; }
   if (password !== document.getElementById('reg-password2').value) { showError(errEl,'⚠️ Las dos contraseñas no coinciden. Escríbalas otra vez.'); return; }
@@ -563,7 +569,7 @@ async function doRegistro() {
   showLoading('Creando cuenta...');
   try {
     const res = await fetch(API+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({nombreCompleto:nombre,email,telefono,password,rol:'profesional',perfil:especialidad||undefined,aceptaTerminos:true})});
+      body:JSON.stringify({nombreCompleto:nombre,email,telefono,password,rol:'profesional',perfil:especialidad||undefined,fechaNacimiento:nac,aceptaTerminos:true})});
     const data = await res.json();
     hideLoading();
     if (!res.ok) {
@@ -874,6 +880,10 @@ function mostrarServicioActivo(s) {
   var tel = pac.usuario && pac.usuario.telefono;
   var det = '<div><b>'+esc(nombre)+'</b>'+(pac.parentesco && pac.parentesco!=='Titular' ? ' · '+esc(pac.parentesco)+' de '+esc(pac.usuario && pac.usuario.nombreCompleto) : '')+'</div>';
   if (s.programadoPara) det += '<div>📅 Cita: <b>'+esc(fechaCita(s.programadoPara))+'</b></div>';
+  window.__edadMesesPaciente = pac.fechaNacimiento ? Math.floor((Date.now() - new Date(pac.fechaNacimiento).getTime()) / (30.4375*24*3600*1000)) : null;
+  if (pac.fechaNacimiento) { var _e = Math.floor((Date.now() - new Date(pac.fechaNacimiento).getTime()) / (365.25*24*3600*1000)); if (_e >= 0 && _e < 130) det += '<div>🎂 Edad: <b>'+_e+' años</b>'+(_e < 18 ? ' <span style="background:#B4412F;color:#fff;border-radius:6px;padding:1px 6px;font-size:12px">MENOR</span>' : '')+(pac.peso ? ' · Peso: '+esc(String(pac.peso))+' kg' : '')+'</div>'; }
+  if (pac.medicamentosActuales) det += '<div>💊 Medicamentos actuales: '+esc(pac.medicamentosActuales)+'</div>';
+  if (pac.condicionesCronicas) det += '<div>🩺 Enfermedades crónicas: '+esc(pac.condicionesCronicas)+'</div>';
   if (s.descripcion) det += '<div>📝 '+esc(s.descripcion)+'</div>';
   if (pac.alergias && pac.alergias === pac.antecedentes) det += '<div>⚠️ Alergias y antecedentes: '+esc(pac.alergias)+'</div>';
   else {
@@ -1110,6 +1120,18 @@ function pedirFirma() {
   });
 }
 
+// Rangos de signos vitales por edad (mismos valores que backend/src/services/signos.ts)
+function rangosSignos(meses) {
+  var anios = (meses === null || meses === undefined) ? 99 : Math.floor(meses / 12);
+  if (meses !== null && meses !== undefined && meses < 1) return { fc:[100,205], sis:[67,84], dia:[35,53] };
+  if (meses !== null && meses !== undefined && meses < 12) return { fc:[100,190], sis:[72,104], dia:[37,56] };
+  if (anios <= 2) return { fc:[98,140], sis:[86,106], dia:[42,63] };
+  if (anios <= 5) return { fc:[80,120], sis:[89,112], dia:[46,72] };
+  if (anios <= 9) return { fc:[75,118], sis:[97,115], dia:[57,76] };
+  if (anios <= 11) return { fc:[75,118], sis:[102,120], dia:[61,80] };
+  if (anios <= 15) return { fc:[60,100], sis:[110,131], dia:[64,83] };
+  return { fc:[50,120], sis:[90,179], dia:[50,119] };
+}
 async function guardarEvolucion() {
   if (!servicioActivoId) return;
   const body = {
@@ -1125,9 +1147,10 @@ async function guardarEvolucion() {
     cie10:(document.getElementById('v-cie10').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''))||undefined,
     recomendaciones:document.getElementById('v-recomendaciones').value.trim()||undefined,
   };
-  // Rangos esperados: si algo está por fuera, se pide confirmación (evita errores de digitación)
-  // Rangos de alarma clínica en adulto (no solo errores de digitación): T/A ≥180/110 o <90/50, FC >120 o <50, fiebre ≥38 °C o <35,5, SpO2 <92 %, glucemia <70 o >250
-  const rangos = {'v-sistolica':[90,179,'Tensión sistólica'],'v-diastolica':[50,109,'Tensión diastólica'],'v-fc':[50,120,'Frecuencia cardiaca'],'v-temp':[35.5,37.9,'Temperatura'],'v-spo2':[92,100,'Saturación de oxígeno'],'v-glucemia':[70,250,'Glucemia']};
+  // Rangos según la edad del paciente: niños con PALS (AHA), adultos con la guía de presión arterial AHA/ACC 2025.
+  // Si algo está por fuera, se pide confirmación; los valores críticos además le llegan a la IPS.
+  const rs = rangosSignos(window.__edadMesesPaciente);
+  const rangos = {'v-sistolica':[rs.sis[0],rs.sis[1],'Tensión sistólica'],'v-diastolica':[rs.dia[0],rs.dia[1],'Tensión diastólica'],'v-fc':[rs.fc[0],rs.fc[1],'Frecuencia cardiaca'],'v-temp':[35.5,37.9,'Temperatura'],'v-spo2':[94,100,'Saturación de oxígeno'],'v-glucemia':[70,250,'Glucemia']};
   const fuera = [];
   Object.keys(rangos).forEach(function(id){
     const el = document.getElementById(id), v = parseFloat(el.value), r = rangos[id];

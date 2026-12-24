@@ -128,7 +128,7 @@ body{font-family:'Public Sans',sans-serif;background:var(--cream);color:var(--in
 .guia-paso span{font-size:13px;color:var(--muted);line-height:1.45}
 .link-guia{display:block;margin:-6px 0 14px;text-align:center;background:none;border:0;color:var(--teal);font:700 14px 'Public Sans',sans-serif;text-decoration:underline;cursor:pointer;width:100%}
 </style>
-<script src="comun.js?v=20261113b" data-rol="paciente"></script>
+<script src="comun.js?v=20261224ecc" data-rol="paciente"></script>
 <script src="https://skynetgenesis.com/pago-exterior.js" defer></script>
 
 </head>
@@ -150,6 +150,7 @@ body{font-family:'Public Sans',sans-serif;background:var(--cream);color:var(--in
     <div id="tab-registro" style="display:none">
       <div class="form-group"><label>Nombre completo</label><input type="text" id="reg-nombre" placeholder="Juan Pérez"></div>
       <div class="form-group"><label>Correo electrónico</label><input type="email" id="reg-email" placeholder="correo@ejemplo.com"></div>
+      <div class="form-group"><label>Fecha de nacimiento</label><input type="date" id="reg-nacimiento"><div class="field-hint">La cuenta debe ser de un adulto (18 años o más)</div></div>
       <div class="form-group">
         <label>Teléfono</label>
         <input type="tel" id="reg-telefono" placeholder="3001234567">
@@ -383,6 +384,11 @@ async function doRegistro() {
   if (!email.includes('@')||!email.includes('.')) { showError(errEl,'El correo no es válido. Ejemplo: nombre@gmail.com'); return; }
   if (!telefonoRaw) { showError(errEl,'Por favor ingrese su teléfono celular'); return; }
   if (!telefonoRaw.startsWith('+') && !/^(3\d{9}|60\d{8})$/.test(telefonoRaw.replace(/\D/g,''))) { showError(errEl,'El teléfono debe tener 10 números, por ejemplo 3001234567'); return; }
+  var nac = (document.getElementById('reg-nacimiento') || {}).value || '';
+  if (!nac) { showError(errEl,'Escriba su fecha de nacimiento'); return; }
+  var _n = new Date(nac + 'T12:00:00'), _m = new Date(_n); _m.setFullYear(_n.getFullYear() + 18);
+  if (isNaN(_n.getTime()) || _n > new Date()) { showError(errEl,'Revise su fecha de nacimiento'); return; }
+  if (_m > new Date()) { showError(errEl,'La cuenta debe ser de un adulto. Si el paciente es menor de edad, su madre, padre o acudiente crea la cuenta y lo agrega como «otro paciente».'); return; }
   if (!password) { showError(errEl,'Por favor ingrese una contraseña'); return; }
   if (password.length < 10) { showError(errEl,'La contraseña debe tener mínimo 10 caracteres'); return; }
   if (password !== document.getElementById('reg-password2').value) { showError(errEl,'Las dos contraseñas no coinciden. Escríbalas otra vez.'); return; }
@@ -391,7 +397,7 @@ async function doRegistro() {
   var tel = telefonoRaw.startsWith('+') ? telefonoRaw : '+57'+telefonoDigitos;
   showLoading('Creando cuenta...');
   try {
-    var res = await fetch(API+'/api/auth/register', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombreCompleto:nombre,email:email,telefono:tel,password:password,rol:'paciente',aceptaTerminos:true})});
+    var res = await fetch(API+'/api/auth/register', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombreCompleto:nombre,email:email,telefono:tel,password:password,rol:'paciente',fechaNacimiento:nac,aceptaTerminos:true})});
     var data = await res.json();
     hideLoading();
     if (!res.ok) {
@@ -869,7 +875,7 @@ async function revisarRegresoBold() {
     if (d.confirmado) { try { localStorage.removeItem('re_p_bold'); } catch (e) {} aviso(d.sinProfesional ? 'Pago recibido. Elija al profesional que lo atenderá: no tiene que pagar de nuevo.' : 'Pago confirmado. El profesional ya puede salir hacia su domicilio.'); loadServiciosRecientes(); }
     else if (d.ok && d.revisar) { try { localStorage.removeItem('re_p_bold'); } catch (e) {} aviso('Recibimos su pago, pero la IPS debe revisarlo (por ejemplo, el valor no coincide o el servicio ya se había cancelado). Le escribiremos.', 'aviso'); }
     else if (vieneDeBold) aviso('Su pago aún no se confirma. Si ya pagó, en unos minutos se verá aplicado; no pague de nuevo.', 'aviso');
-  } catch (e) {}
+  } catch (e) { if (vieneDeBold) aviso('No pudimos confirmar su pago en este momento. NO pague de nuevo: revise en unos minutos o escríbanos por WhatsApp.', 'aviso'); }
 }
 function horaCorta(d) { return new Date(d).toLocaleTimeString('es-CO', {hour:'2-digit', minute:'2-digit', timeZone:'America/Bogota'}); }
 

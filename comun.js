@@ -559,8 +559,8 @@
         var r = await fetch(api + '/api/servicios/' + servicioId + '/alerta', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify(pos || {}) });
         var d = await r.json().catch(function () { return {}; });
         if (!r.ok) throw new Error(d.error || 'No se pudo enviar la alerta. Llame a la IPS.');
-        b.textContent = '✔ Alerta enviada a la IPS';
-        window.aviso(d.mensaje || 'La IPS recibió su alerta.', '', 12000);
+        b.textContent = d.avisada === false ? '⚠ Registrada: llame a la IPS' : '✔ Alerta enviada a la IPS';
+        window.aviso(d.mensaje || 'La IPS recibió su alerta.', d.avisada === false ? 'error' : '', 15000);
       } catch (e) { b.disabled = false; b.textContent = '🚨 Avisar a la IPS ahora (con mi ubicación)'; window.aviso(window.mensajeRed(e), 'error'); }
     };
     document.body.appendChild(f);
