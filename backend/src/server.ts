@@ -44,7 +44,7 @@ const NOMBRES_CAMPO: Record<string, string> = {
 const app = Fastify({
   // Solo se confía en el proxy local (Caddy en la misma máquina de Azure): si alguien llega directo al puerto,
   // la cabecera X-Forwarded-For que invente no cambia su IP (así no salta el bloqueo ni los límites)
-  trustProxy: process.env.TRUST_PROXY || '127.0.0.1',
+  trustProxy: process.env.TRUST_PROXY || 'loopback', // 127.0.0.1 y ::1
   logger: {
     level: process.env.LOG_LEVEL || 'info',
     transport: process.env.NODE_ENV === 'development'
