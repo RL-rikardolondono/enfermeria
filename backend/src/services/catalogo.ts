@@ -204,18 +204,20 @@ export async function revisarVencimientos() {
   for (const d of pronto) {
     // ¿Ya subió uno más nuevo de ese tipo? Entonces no se avisa
     const nuevo = await prisma.documentoProfesional.count({ where: { profesionalId: d.profesionalId, tipo: d.tipo, vence: { gt: d.vence! } } })
-    await prisma.documentoProfesional.update({ where: { id: d.id }, data: { avisadoEn: ahora } })
-    if (nuevo) continue
+    if (nuevo) { await prisma.documentoProfesional.update({ where: { id: d.id }, data: { avisadoEn: ahora } }); continue }
     const def = DOCUMENTOS.find((x) => x.tipo === d.tipo)
     const fecha = d.vence!.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Bogota' })
     const texto = (def?.nombre || d.tipo) + ' vence el ' + fecha + '. Suba el documento renovado en Perfil → Mis documentos para no quedar fuera de turno.'
-    notificarUsuario(d.profesional.usuarioId, { titulo: 'Documento por vencer', cuerpo: texto }).catch(() => {})
+    await notificarUsuario(d.profesional.usuarioId, { titulo: 'Documento por vencer', cuerpo: texto }).catch(() => {})
     const nombre = (d.profesional.usuario.nombreCompleto || '').split(' ')[0].replace(/[<>&"']/g, '')
-    enviarCorreo(d.profesional.usuario.email, 'Documento por vencer · Salud en Casa', `
+    const correoOk = await enviarCorreo(d.profesional.usuario.email, 'Documento por vencer · Salud en Casa', `
       <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#1C2B39">
         <div style="background:#0B508B;color:#fff;padding:14px 18px;border-bottom:4px solid #1866B0;font-size:20px;font-weight:bold">Salud en Casa</div>
         <div style="padding:18px"><p>Hola, ${nombre}.</p><p>${texto.replace(/[<>&"']/g, '')}</p></div>
         <p style="font-size:11px;color:#8A979D;text-align:center;border-top:1px solid #DCE5EE;padding-top:10px">Tecnología SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758</p>
-      </div>`).catch(() => {})
+      </div>`).catch(() => false)
+    // Se marca como avisado solo si el correo salió; si falló, se reintenta en la próxima revisión
+    if (correoOk) await prisma.documentoProfesional.update({ where: { id: d.id }, data: { avisadoEn: ahora } })
+    else console.error('No salió el correo de documento por vencer', d.id)
   }
 }

@@ -281,6 +281,17 @@ export async function anularFactura(facturaId: string, motivo: string) {
 }
 
 // Cola: cada 10 minutos emite lo pendiente y revisa lo que la DIAN no ha confirmado
+let ultimoAvisoDetenidas = 0
+async function avisarFacturasDetenidas() {
+  if (Date.now() - ultimoAvisoDetenidas < 24 * 3600 * 1000) return
+  const n = await prisma.factura.count({ where: { estado: { in: ['pendiente', 'faltan_datos'] }, intentos: { gte: 40 } } })
+  ultimoAvisoDetenidas = Date.now()
+  if (!n) return
+  const { enviarCorreo } = await import('../utils/correo')
+  const { DUENO_CORREO } = await import('./cuentas')
+  await enviarCorreo(DUENO_CORREO, 'Facturas de Salud en Casa detenidas', `<div style="font-family:Arial,sans-serif;color:#1C2B39"><p>Hay ${n} factura(s) de salud que no se pudieron emitir después de 40 intentos y ya no se reintentan solas.</p><p>Revíselas en el panel → Facturación (RIPS) y use «Emitir ahora» después de corregir el dato que falta.</p><p style="font-size:12px;color:#5D6B78">SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 3044375758</p></div>`)
+}
+
 let corriendo = false
 export async function procesarCola() {
   if (corriendo) return
@@ -292,10 +303,12 @@ export async function procesarCola() {
       orderBy: { proximoIntento: 'asc' }, take: 20, select: { id: true, docId: true, numero: true },
     })
     for (const f of lista) {
-      if (f.docId) await refrescar(f).catch(() => {})
+      if (f.docId) await refrescar(f).catch((e) => console.error('No se pudo consultar la factura en Factura-IA', f.id, e))
       else await emitirFactura(f.id)
     }
-  } catch { /* se reintenta en la próxima vuelta */ }
+    // Facturas que agotaron los 40 reintentos: no se dejan «pendientes» en silencio; la IPS recibe un aviso (una vez al día)
+    await avisarFacturasDetenidas()
+  } catch (e) { console.error('Cola de facturas', e) /* se reintenta en la próxima vuelta */ }
   finally { corriendo = false }
 }
 export function iniciarColaFacturas() {

@@ -48,6 +48,13 @@ export async function asegurarSuperadmin(log: { info: (o: any, m?: string) => vo
     await prisma.sesion.deleteMany({ where: { usuarioId: viejo.id } })
     log.info({ id: viejo.id }, 'Se quitó el acceso de ' + CORREO_VIEJO)
   }
+  // Cuenta de ejemplo del esquema SQL antiguo (contraseña publicada en el repositorio): nunca debe entrar
+  const ejemplo = await prisma.usuario.findUnique({ where: { email: 'admin@reinaelizabeth.com' } })
+  if (ejemplo && ejemplo.estado === 'activo') {
+    await prisma.usuario.update({ where: { id: ejemplo.id }, data: { estado: 'suspendido' } })
+    await prisma.sesion.deleteMany({ where: { usuarioId: ejemplo.id } })
+    log.info({ id: ejemplo.id }, 'Se suspendió la cuenta de ejemplo admin@reinaelizabeth.com')
+  }
 }
 
 // Crea un enlace de 1 hora (invalida los anteriores) y lo envía. Devuelve a qué correo salió.

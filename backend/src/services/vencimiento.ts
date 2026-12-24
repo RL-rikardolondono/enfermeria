@@ -1,6 +1,6 @@
 import { prisma } from '../utils/prisma'
 import { marcarCambio } from '../utils/cambios'
-import { marcarReembolso, PAGO_OBLIGATORIO } from './liquidacion'
+import { marcarReembolso, liberarPago, PAGO_OBLIGATORIO } from './liquidacion'
 import { cerrarTurnosVencidos } from './presencia'
 import { revisarVencimientos } from './catalogo'
 
@@ -38,12 +38,41 @@ async function limpiarSesiones() {
   }).catch(() => {})
 }
 
+let ultimaReparacion = 0
+// Repara servicios que quedaron a medias si la base falló justo después de completarlos o cancelarlos:
+// pago aún retenido en un servicio completado (se libera), servicio completado y pagado sin factura en cola
+// (se encola) y pago retenido en un servicio cancelado (se marca para devolver). Cada 10 minutos.
+async function repararPendientes() {
+  if (Date.now() - ultimaReparacion < 10 * 60 * 1000) return
+  const completados = await prisma.servicio.findMany({
+    where: { estado: 'completado', pago: { is: { estado: 'aprobado', estadoLiquidacion: 'retenido' } } }, select: { id: true }, take: 100,
+  })
+  for (const s of completados) await liberarPago(s.id)
+  const sinFactura = await prisma.servicio.findMany({
+    where: { estado: 'completado', pago: { is: { estado: 'aprobado' } }, factura: { is: null } }, select: { id: true }, take: 50,
+  })
+  if (sinFactura.length) {
+    const { encolarFactura } = await import('./facturacion')
+    for (const s of sinFactura) await encolarFactura(s.id).catch((e) => console.error('No se pudo encolar la factura', s.id, e))
+  }
+  const cancelados = await prisma.servicio.findMany({
+    where: { estado: 'cancelado', pago: { is: { estado: 'aprobado', estadoLiquidacion: 'retenido' } } }, select: { id: true }, take: 100,
+  })
+  for (const s of cancelados) await marcarReembolso(s.id)
+  if (completados.length || sinFactura.length || cancelados.length) {
+    console.warn('Reparados: pagos liberados', completados.length, '· facturas encoladas', sinFactura.length, '· devoluciones marcadas', cancelados.length)
+    marcarCambio()
+  }
+  ultimaReparacion = Date.now() // solo si todo salió bien; si falló, se reintenta en la próxima vuelta
+}
+
 // Se ejecuta como máximo cada 20 segundos, solo cuando alguien usa la app (no despierta la base por sí sola)
 export async function vencerPendientesAntiguas(forzar = false): Promise<void> {
   if (!forzar && Date.now() - ultimaRevision < 20 * 1000) return
   ultimaRevision = Date.now()
   await limpiarSesiones()
-  await cerrarTurnosVencidos().catch(() => {})
+  await cerrarTurnosVencidos().catch((e) => console.error('No se pudieron cerrar los turnos vencidos', e))
+  await repararPendientes().catch((e) => console.error('No se pudieron reparar pagos o facturas pendientes', e))
   await revisarVencimientos().catch((e) => console.error('No se pudieron revisar los vencimientos de documentos', e))
   await import('./agenda').then((m) => m.revisarCitas()).catch((e) => console.error('No se pudieron revisar las citas', e))
   try {
