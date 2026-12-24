@@ -20,6 +20,7 @@ import { facturacionRoutes } from './routes/facturacion'
 import { informesRoutes } from './routes/informes'
 import { asegurarRipsCatalogo, iniciarColaFacturas } from './services/facturacion'
 import { asegurarCatalogo } from './services/catalogo'
+import { vencerPendientesAntiguas } from './services/vencimiento'
 import { asegurarSuperadmin } from './services/cuentas'
 import { prepararVapid } from './routes/push'
 import { prisma } from './utils/prisma'
@@ -41,7 +42,9 @@ const NOMBRES_CAMPO: Record<string, string> = {
 }
 
 const app = Fastify({
-  trustProxy: 1, // solo el balanceador de Render: toma la IP que agrega Render, no la que inventa el cliente
+  // Solo se confía en el proxy local (Caddy en la misma máquina de Azure): si alguien llega directo al puerto,
+  // la cabecera X-Forwarded-For que invente no cambia su IP (así no salta el bloqueo ni los límites)
+  trustProxy: process.env.TRUST_PROXY || '127.0.0.1',
   logger: {
     level: process.env.LOG_LEVEL || 'info',
     transport: process.env.NODE_ENV === 'development'
@@ -161,6 +164,9 @@ async function bootstrap() {
   }
   process.on('SIGTERM', shutdown)
   process.on('SIGINT', shutdown)
+  // Una promesa sin catch no debe tumbar el servidor (Node 15+ mata el proceso)
+  process.on('unhandledRejection', (e) => app.log.error(e, 'Promesa rechazada sin manejar'))
+  process.on('uncaughtException', (e) => { app.log.fatal(e, 'Error no controlado'); process.exit(1) })
 
   // Tarifas iniciales de la IPS (solo crea las que falten)
   await asegurarCatalogo().catch((err) => app.log.error(err, 'No se pudo preparar el catálogo de servicios'))
@@ -174,6 +180,9 @@ async function bootstrap() {
   // Códigos de los RIPS en el catálogo (una sola vez) y cola de facturas electrónicas de salud
   await asegurarRipsCatalogo().catch((err) => app.log.error(err, 'No se pudieron completar los códigos de los RIPS'))
   iniciarColaFacturas()
+  // Tareas periódicas (recordatorios, pagos vencidos, turnos, reparación de pagos y facturas):
+  // corren cada minuto aunque nadie use la app (antes dependían del tráfico)
+  setInterval(() => { vencerPendientesAntiguas(true).catch((e) => app.log.error(e, 'Tareas periódicas')) }, 60_000).unref()
 
   const port = parseInt(process.env.PORT || '3000')
   await app.listen({ port, host: '0.0.0.0' })
