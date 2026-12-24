@@ -113,7 +113,7 @@ export async function facturacionRoutes(app: FastifyInstance) {
       profesionalDocumentoNumero: z.string().trim().regex(/^[0-9A-Za-z]{4,20}$/, 'Cédula no válida').optional(),
       cie10: z.string().trim().toUpperCase().regex(/^[A-Z][0-9]{2}[0-9A-Z]$/, 'Diagnóstico CIE-10 de 4 caracteres (ej. Z480)').optional(),
     }).parse(request.body)
-    const f = await prisma.factura.findUnique({ where: { id }, include: { servicio: { select: { pacienteId: true, profesionalId: true, evoluciones: { orderBy: { createdAt: 'desc' }, take: 1, select: { id: true } } } } } })
+    const f = await prisma.factura.findUnique({ where: { id }, include: { servicio: { select: { pacienteId: true, profesionalId: true, evoluciones: { orderBy: { createdAt: 'desc' }, take: 1, select: { id: true, cie10: true } } } } } })
     if (!f) return reply.status(404).send({ error: 'Factura no encontrada' })
     if (!['pendiente', 'faltan_datos', 'rechazada'].includes(f.estado)) return reply.status(409).send({ error: 'Esta factura ya fue emitida o anulada.' })
     const dp: any = {}
@@ -129,7 +129,15 @@ export async function facturacionRoutes(app: FastifyInstance) {
       if (!tienePermiso(request.usuario, 'cuentas')) return reply.status(403).send({ error: 'La cédula del profesional la corrige él en su app o el Superadministrador.' })
       await prisma.profesional.update({ where: { id: f.servicio.profesionalId }, data: { ...(b.profesionalDocumentoTipo ? { documentoTipo: b.profesionalDocumentoTipo } : {}), ...(b.profesionalDocumentoNumero ? { documentoNumero: b.profesionalDocumentoNumero } : {}) } })
     }
-    if (b.cie10 && f.servicio.evoluciones[0]) await prisma.evolucion.update({ where: { id: f.servicio.evoluciones[0].id }, data: { cie10: b.cie10 } })
+    // La nota clínica es inalterable: Tesorería solo puede COMPLETAR un diagnóstico que falte, nunca cambiar uno escrito por el profesional
+    const ev = f.servicio.evoluciones[0]
+    if (b.cie10 && ev) {
+      if (ev.cie10 && ev.cie10 !== b.cie10) return reply.status(409).send({ error: 'La nota clínica ya tiene el diagnóstico ' + ev.cie10 + ' escrito por el profesional. No se puede cambiar desde facturación.' })
+      if (!ev.cie10) {
+        await prisma.evolucion.update({ where: { id: ev.id }, data: { cie10: b.cie10 } })
+        await bit(request.usuario.id, 'fia-cie10', 'Completó el diagnóstico CIE-10 ' + b.cie10 + ' (la nota no lo tenía) en el servicio ' + f.servicioId.slice(0, 8))
+      }
+    }
     await bit(request.usuario.id, 'fia-datos', 'Completó datos de la factura del servicio ' + f.servicioId.slice(0, 8))
     await prisma.factura.update({ where: { id }, data: { estado: f.estado === 'rechazada' ? 'rechazada' : 'pendiente', proximoIntento: new Date() } })
     const { faltan } = await armarFactura(f.servicioId)

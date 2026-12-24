@@ -19,6 +19,7 @@ const registerSchema = z.object({
   password: z.string().min(10, 'La contraseña debe tener mínimo 10 caracteres').max(100),
   especialidad: z.string().max(100).optional(),
   perfil: z.enum(PERFIL_IDS).optional(),
+  fechaNacimiento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Escriba su fecha de nacimiento').optional(),
   aceptaTerminos: z.literal(true, { errorMap: () => ({ message: 'Debe aceptar los términos y la política de datos' }) }),
 })
  
@@ -79,6 +80,16 @@ export async function authRoutes(app: FastifyInstance) {
       return reply.status(400).send({ error: 'Revise el teléfono: solo números, con el indicativo del país si no es de Colombia.' })
     }
 
+    // La cuenta es de un adulto (Ley 1581 y Ley 1098): se pide la fecha de nacimiento al registrarse.
+    // (Opcional en el servidor solo para no romper una página vieja guardada en caché; las páginas nuevas la exigen.)
+    if (body.fechaNacimiento) {
+      const n = new Date(body.fechaNacimiento + 'T12:00:00Z')
+      const hoy = new Date()
+      if (isNaN(n.getTime()) || n > hoy || n.getUTCFullYear() < 1900) return reply.status(400).send({ error: 'Revise su fecha de nacimiento.' })
+      const mayor = new Date(Date.UTC(n.getUTCFullYear() + 18, n.getUTCMonth(), n.getUTCDate()))
+      if (mayor > hoy) return reply.status(400).send({ error: body.rol === 'profesional' ? 'Para registrarse como profesional debe ser mayor de edad.' : 'La cuenta debe ser de un adulto. Si el paciente es menor de edad, su madre, padre o acudiente crea la cuenta y lo agrega como «otro paciente».', menor: true })
+    }
+
     const existe = await prisma.usuario.findFirst({
       where: { OR: [{ email: body.email.toLowerCase() }, { telefono }] },
     })
@@ -102,7 +113,7 @@ export async function authRoutes(app: FastifyInstance) {
       })
       if (body.rol === 'paciente') {
         await tx.paciente.create({
-          data: { usuarioId: u.id, nombreCompleto: u.nombreCompleto, parentesco: 'Titular', esTitular: true },
+          data: { usuarioId: u.id, nombreCompleto: u.nombreCompleto, parentesco: 'Titular', esTitular: true, fechaNacimiento: body.fechaNacimiento ? new Date(body.fechaNacimiento + 'T12:00:00Z') : undefined },
         })
       } else {
         await tx.profesional.create({

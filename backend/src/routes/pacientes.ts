@@ -144,13 +144,24 @@ export async function pacientesRoutes(app: FastifyInstance) {
       ...datosPaciente,
     }).parse(request.body)
 
-    const paciente = await prisma.paciente.findUnique({ where: { id }, select: { usuarioId: true, esTitular: true } })
+    const paciente = await prisma.paciente.findUnique({ where: { id }, select: { usuarioId: true, esTitular: true, alergias: true, medicamentosActuales: true } })
     if (!paciente || (!(paciente.usuarioId === request.usuario.id || (request.usuario.rol === 'admin' && tienePermiso(request.usuario, 'pacientes'))))) {
       return reply.status(404).send({ error: 'Paciente no encontrado' })
     }
     // El titular de la cuenta debe ser mayor de edad (Ley 1581: los datos de salud de un menor los autoriza su representante)
     if (paciente.esTitular && request.usuario.rol === 'paciente' && body.fechaNacimiento && esMenorDeEdad(body.fechaNacimiento)) {
       return reply.status(400).send({ error: 'La cuenta debe ser de un adulto. Si el paciente es menor de edad, su madre, padre o acudiente crea la cuenta y lo agrega como «otro paciente».', menor: true })
+    }
+
+    // Alergias y medicamentos: si cambian, queda en la bitácora el valor anterior, quién y cuándo (una alergia borrada es un riesgo)
+    const cambios: string[] = []
+    for (const campo of ['alergias', 'medicamentosActuales'] as const) {
+      const nuevo = (body as any)[campo]
+      if (nuevo !== undefined && (nuevo || '') !== ((paciente as any)[campo] || '')) cambios.push(campo + ' antes: ' + (((paciente as any)[campo] || '(vacío)') as string).slice(0, 200))
+    }
+    if (cambios.length) {
+      await prisma.bitacora.create({ data: { actorId: request.usuario.id, usuarioId: paciente.usuarioId, accion: 'paciente-clinico', detalle: ('Paciente ' + id.slice(0, 8) + ' · ' + cambios.join(' | ')).slice(0, 500) } })
+        .catch((e: unknown) => request.log.error(e, 'No se pudo guardar el historial de alergias'))
     }
 
     const actualizado = await prisma.paciente.update({

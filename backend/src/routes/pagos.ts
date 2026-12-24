@@ -45,11 +45,22 @@ async function verificarCentral(params: { pago?: string; ref?: string }, log: an
 
 export async function pagosRoutes(app: FastifyInstance) {
 
+  // Un pago cobrado que no corresponde a ningún servicio: además del registro, la IPS recibe un correo para devolverlo
+  async function alertarHuerfano(o: OrdenVerificada, motivo: string) {
+    try {
+      const { enviarCorreo } = await import('../utils/correo')
+      const { DUENO_CORREO } = await import('../services/cuentas')
+      const e = (t: string) => String(t).replace(/[&<>"']/g, '')
+      const ok = await enviarCorreo(DUENO_CORREO, 'Pago de Bold sin servicio · Salud en Casa', `<div style="font-family:Arial,sans-serif;color:#1C2B39"><p>Llegó un pago de Bold que no se pudo asignar (${e(motivo)}).</p><p>Pago: <b>${e(o.pagoId)}</b> · valor $${e(String(o.valor))} · referencia ${e(o.referencia)}</p><p>Revíselo en el panel de Bold y devuélvalo si corresponde.</p><p style="font-size:12px;color:#5D6B78">SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 3044375758</p></div>`)
+      if (!ok) app.log.error({ o }, 'No salió el correo del pago sin servicio')
+    } catch (err) { app.log.error(err, 'Alerta de pago sin servicio') }
+  }
+
   // Aplica una orden YA verificada por el sistema central. Idempotente por pago_id; un solo proceso a la vez por servicio.
   async function aplicarOrden(o: OrdenVerificada): Promise<{ ok: true; [k: string]: any }> {
     if (o.plan === APP_BOLD + ':prueba') { app.log.info({ pagoId: o.pagoId, valor: o.valor }, 'Pago de prueba de Bold recibido'); return { ok: true, prueba: true } }
     const servicioId = o.empresa
-    if (!/^[0-9a-f-]{36}$/i.test(servicioId)) { app.log.error({ o }, 'Pago de Bold con código de servicio no válido: revisar a mano'); return { ok: true, revisar: 'servicio_no_valido' } }
+    if (!/^[0-9a-f-]{36}$/i.test(servicioId)) { app.log.error({ o }, 'Pago de Bold con código de servicio no válido: revisar a mano'); await alertarHuerfano(o, 'código de servicio no válido'); return { ok: true, revisar: 'servicio_no_valido' } }
     let aviso: { usuarioId: string } | null = null
     const alertas: { servicioId: string; usuarioId: string; profesionalId: string | null; texto: string }[] = []
     const resultado = await prisma.$transaction(async (tx: any) => {
@@ -105,6 +116,8 @@ export async function pagosRoutes(app: FastifyInstance) {
       }
       return { ok: true as const, aplicado: estadoLiquidacion }
     })
+    if ((resultado as any).revisar === 'servicio_no_existe') await alertarHuerfano(o, 'el servicio no existe')
+    if ((resultado as any).aplicado === 'revisar') await alertarHuerfano(o, 'el valor pagado no cubre la tarifa del servicio ' + servicioId.slice(0, 8))
     for (const q of alertas) setImmediate(() => avisarQueja(q))
     if (aviso) {
       const u = (aviso as { usuarioId: string }).usuarioId

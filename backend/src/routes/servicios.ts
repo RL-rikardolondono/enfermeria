@@ -15,6 +15,7 @@ import { opinionesDe, recalcularPromedio } from '../services/opiniones'
 import { crearQueja, avisarDesiste } from '../services/quejas'
 import { TIPOS, puedeAtender, perfilEfectivo, leerDataUrl, guardarArchivo } from '../services/catalogo'
 import { requerirPermiso, tienePermiso } from '../middleware/auth'
+import { signosCriticos, edadEnMeses } from '../services/signos'
 import { plazoPagoCita, ocupadoAhora, finBusquedaProgramada, conflictoAgenda, puedeTrabajar, nuevoCodigo, validarFechaCita, fechaCita, limiteActivacion, MAX_CITAS_POR_CUENTA } from '../services/agenda'
 
 // Quita lo que el profesional no debe ver (el código de llegada lo dice el paciente en la puerta)
@@ -263,7 +264,8 @@ export async function serviciosRoutes(app: FastifyInstance) {
     // Medicamentos e inyectables: la enfermería solo los administra con orden o fórmula médica
     const tarifaTipo = await prisma.tarifa.findUnique({ where: { tipo: body.tipo as any }, select: { requiereOrden: true } })
     const orden = body.orden ? leerDataUrl(body.orden, 700 * 1024) : null
-    if (tarifaTipo?.requiereOrden && !orden) {
+    // Medicamentos e inyectables SIEMPRE piden orden, aunque alguien apague la casilla en Tarifas
+    if ((tarifaTipo?.requiereOrden || ['medicacion', 'inyeccion'].includes(body.tipo)) && !orden) {
       return reply.status(400).send({ error: 'Este servicio necesita la foto de la orden o fórmula médica. Sin ella no podemos administrar el medicamento.', faltaOrden: true })
     }
     if (orden && orden.mime === 'application/pdf') return reply.status(400).send({ error: 'Envíe la orden médica como foto.' })
@@ -422,7 +424,7 @@ export async function serviciosRoutes(app: FastifyInstance) {
         include: {
           paciente: {
             select: {
-              id: true, nombreCompleto: true, parentesco: true, esTitular: true, alergias: true, antecedentes: true,
+              id: true, nombreCompleto: true, parentesco: true, esTitular: true, alergias: true, antecedentes: true, fechaNacimiento: true, medicamentosActuales: true, condicionesCronicas: true, peso: true,
               usuario: { select: { nombreCompleto: true, telefono: true } },
             },
           },
@@ -929,6 +931,14 @@ export async function serviciosRoutes(app: FastifyInstance) {
     return rol === 'profesional' ? sinCodigo(final) : final
   })
 
+  // Avisa al celular a las cuentas activas de la IPS que atienden servicios. Devuelve cuántas cuentas se intentaron.
+  async function avisarIPS(payload: { titulo: string; cuerpo: string; url?: string }): Promise<number> {
+    const admins = await prisma.usuario.findMany({ where: { rol: 'admin', estado: 'activo' }, select: { id: true, rolIps: true } }).catch(() => [] as any[])
+    const destino = admins.filter((a: any) => tienePermiso({ rol: 'admin', rolIps: a.rolIps } as any, 'servicios'))
+    await Promise.all(destino.map((a: any) => avisarA(a.id, payload).catch(() => {})))
+    return pushConfigurado() ? destino.length : 0
+  }
+
   // POST /api/servicios/:id/evolucion — nota clínica del profesional asignado durante la visita
   app.post('/:id/evolucion', { preHandler: requerirRol('profesional', 'admin') }, async (request, reply) => {
     const { id } = z.object({ id: z.string().uuid() }).parse(request.params)
@@ -954,6 +964,10 @@ export async function serviciosRoutes(app: FastifyInstance) {
     if (!['en_camino', 'en_curso'].includes(servicio.estado)) {
       return reply.status(400).send({ error: 'La nota clínica se registra durante la visita' })
     }
+    // El profesional escribe la nota solo cuando ya llegó (código de llegada confirmado): así no hay datos clínicos antes de estar con el paciente
+    if (request.usuario.rol === 'profesional' && servicio.estado !== 'en_curso') {
+      return reply.status(400).send({ error: 'Primero confirme su llegada con el código del paciente; luego registre la nota clínica' })
+    }
 
     let profesionalId: string | undefined
     if (request.usuario.rol === 'admin' && !tienePermiso(request.usuario, 'servicios')) return reply.status(403).send({ error: 'Su perfil en la IPS no tiene permiso para esto.' })
@@ -976,6 +990,14 @@ export async function serviciosRoutes(app: FastifyInstance) {
       return tx.evolucion.create({ data: { servicioId: id, profesionalId, ...body } })
     })
     marcarCambio()
+    // Signos vitales críticos: la IPS recibe aviso en el celular (las alarmas de la pantalla se pueden descartar)
+    const pac = await prisma.servicio.findUnique({ where: { id }, select: { paciente: { select: { fechaNacimiento: true } } } }).catch(() => null)
+    const criticos = signosCriticos(body, edadEnMeses(pac?.paciente?.fechaNacimiento))
+    const critico = criticos.length > 0
+    if (critico && profesionalId) {
+      avisarIPS({ titulo: '⚠️ Signos vitales críticos', cuerpo: criticos.join(', ') + '. Revise la nota clínica del servicio ' + id.slice(0, 8) + ' en el panel.', url: APP_URL + '/panel.html' })
+        .catch((e) => request.log.error(e, 'Aviso de signos críticos'))
+    }
     return reply.status(201).send(evolucion)
   })
 
@@ -1051,8 +1073,14 @@ export async function serviciosRoutes(app: FastifyInstance) {
     const { enviarCorreo } = await import('../utils/correo')
     const { DUENO_CORREO } = await import('../services/cuentas')
     const escH = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string))
-    enviarCorreo(DUENO_CORREO, '🆘 EMERGENCIA en un servicio de Salud en Casa', `<div style="font-family:Arial,sans-serif;color:#1C2B39"><h2 style="color:#B4412F">Botón de emergencia activado</h2><p style="font-size:15px">${escH(texto)}</p><p><a href="${APP_URL}/panel.html" style="background:#B4412F;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">Abrir el panel</a></p><p style="font-size:12px;color:#5D6B78">SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 3044375758</p></div>`).catch(() => {})
-    return { ok: true, mensaje: 'La IPS recibió su alerta y le llamará. Si hay riesgo para la vida, llame al 123.' }
+    // Aviso al celular de cada cuenta de la IPS con permiso de servicios (además del correo)
+    const avisados = await avisarIPS({ titulo: '🆘 EMERGENCIA en un servicio', cuerpo: 'Abra el panel y llame de inmediato. Servicio ' + id.slice(0, 8), url: APP_URL + '/panel.html' })
+    const correoOk = await enviarCorreo(DUENO_CORREO, '🆘 EMERGENCIA en un servicio de Salud en Casa', `<div style="font-family:Arial,sans-serif;color:#1C2B39"><h2 style="color:#B4412F">Botón de emergencia activado</h2><p style="font-size:15px">${escH(texto)}</p><p><a href="${APP_URL}/panel.html" style="background:#B4412F;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">Abrir el panel</a></p><p style="font-size:12px;color:#5D6B78">SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 3044375758</p></div>`).catch((e) => { request.log.error(e, 'Correo de emergencia'); return false })
+    if (!correoOk && !avisados) {
+      request.log.error({ servicioId: id }, 'EMERGENCIA registrada sin correo ni aviso al celular')
+      return { ok: true, avisada: false, mensaje: 'Su alerta quedó registrada, pero no pudimos avisar a la IPS en este momento. LLAME YA a la IPS: 312 888 6611. Si hay riesgo para la vida, llame al 123.' }
+    }
+    return { ok: true, avisada: true, mensaje: 'La IPS recibió su alerta y le llamará. Si hay riesgo para la vida, llame al 123.' }
   })
 
   // POST /api/servicios/:id/evento-seguridad — el profesional reporta un incidente o evento adverso
